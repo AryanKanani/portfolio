@@ -8,7 +8,6 @@ import {
   useState,
 } from 'react'
 import type { ReactNode } from 'react'
-import { Hand } from 'lucide-react'
 import { Face } from './Face'
 const Scene = lazy(() => import('./Scene'))
 class Boundary extends Component<
@@ -75,10 +74,6 @@ export function Badge({ dark }: { dark: boolean }) {
       ref={frame}
       aria-label="Suspended student identification card"
     >
-      <div className="frame-top">
-        <span>FIG. 01</span>
-        <span>STUDENT ID</span>
-      </div>
       <div className="badge-stage">
         <div
           aria-hidden="true"
@@ -88,6 +83,9 @@ export function Badge({ dark }: { dark: boolean }) {
           <div className="still-clip" />
           <Face dark={dark} />
         </div>
+        {manualStart && eligible && !started && (
+          <button className="activate-card" aria-label="Try the 3D card" onClick={() => setStarted(true)} />
+        )}
         {live && (
           <Boundary fallback={showFallback}>
             <Suspense fallback={null}>
@@ -101,21 +99,6 @@ export function Badge({ dark }: { dark: boolean }) {
           </Boundary>
         )}
       </div>
-      <figcaption>
-        <span className="register">⌖</span>
-        <span>
-          {active ? (
-            <>
-              <Hand size={14} /> Drag to interact
-            </>
-          ) : manualStart && eligible && !started ? (
-            <button className="activate-card" onClick={() => setStarted(true)}><Hand size={14}/> Try the 3D card</button>
-          ) : (
-            'Identification card'
-          )}
-        </span>
-        <span className="register">⌖</span>
-      </figcaption>
     </figure>
   )
 }

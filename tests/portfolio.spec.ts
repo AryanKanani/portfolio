@@ -131,7 +131,7 @@ for (const touch of [false, true]) {
       page.on('pageerror', (e) => errors.push(e.message))
       await page.goto('http://127.0.0.1:4173')
       if (touch) await page.getByRole('button', { name: 'Try the 3D card' }).tap()
-      await expect(page.getByText('Drag to interact')).toBeVisible({
+      await expect(page.locator('.still-badge')).toBeHidden({
         timeout: 30000,
       })
       const card = page.locator('.drag-area')

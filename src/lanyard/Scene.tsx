@@ -291,7 +291,7 @@ function CameraFit() {
   useEffect(() => {
     if (camera instanceof THREE.OrthographicCamera) {
       camera.zoom = Math.min(size.height / 3.5, size.width / 3.1)
-      camera.position.y = 0.43
+      camera.position.y = positions[0] - size.height / (2 * camera.zoom)
       camera.updateProjectionMatrix()
     }
   }, [size, camera])

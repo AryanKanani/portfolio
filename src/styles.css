@@ -148,8 +148,6 @@ button,
 .nav-actions,
 .secondary,
 .kicker,
-.frame-top,
-.badge-frame figcaption,
 .section-no,
 .project-index,
 .tags,
@@ -207,19 +205,18 @@ footer,
   padding: 6px;
 }
 .hero {
-  margin-top: 22px;
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   gap: clamp(20px, 5vw, 84px);
   align-items: center;
-  padding: clamp(28px, 4.5vw, 64px) clamp(0px, 1.5vw, 22px);
+  padding-inline: clamp(0px, 1.5vw, 22px);
   background-image:
     linear-gradient(var(--grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 .hero-copy {
-  padding-block: 8px;
+  padding-block: clamp(36px, 5vw, 72px);
   min-width: 0;
 }
 .kicker {
@@ -307,49 +304,11 @@ h1 i {
 }
 .badge-frame {
   position: relative;
-  background-color: var(--plate);
-  background-image: radial-gradient(var(--dots) 0.8px, transparent 1px);
-  background-size: 11px 11px;
-  border: 1px solid var(--frame);
-  height: clamp(370px, 33vw, 460px);
+  align-self: start;
+  height: clamp(380px, 35vw, 500px);
   margin: 0;
   isolation: isolate;
   overflow: hidden;
-}
-.frame-top,
-.badge-frame figcaption {
-  position: absolute;
-  left: 13px;
-  right: 13px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.68rem;
-  letter-spacing: 0.09em;
-  pointer-events: none;
-  z-index: 2;
-}
-.frame-top {
-  top: 12px;
-}
-.frame-top span {
-  background: var(--plate);
-  padding-inline: 3px;
-}
-.badge-frame figcaption {
-  bottom: 9px;
-}
-.badge-frame figcaption span:nth-child(2) {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 2px 8px;
-  background: var(--plate);
-  font-size: 0.73rem;
-  letter-spacing: 0;
-}
-.register {
-  font-size: 18px;
 }
 .badge-stage {
   position: absolute;
@@ -395,14 +354,16 @@ h1 i {
   visibility: hidden;
 }
 .activate-card {
-  pointer-events: auto;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 32px;
-  border: var(--line);
-  background: var(--paper);
-  padding: 4px 10px;
+  position: absolute;
+  top: 26%;
+  left: 50%;
+  height: 59%;
+  aspect-ratio: 320 / 416;
+  transform: translateX(-50%) rotate(8deg);
+  transform-origin: top center;
+  border: 0;
+  background: transparent;
+  cursor: grab;
 }
 .live-scene {
   position: absolute;
@@ -703,24 +664,19 @@ footer > a {
     font: 0.9rem/1.6 var(--mono);
   }
   .hero {
-    grid-template-columns: 1fr;
-    gap: 30px;
-    padding: 28px 2px 24px;
-    margin-top: 12px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 0 8px;
+    padding: 0 2px 30px;
   }
-  h1 {
-    font-size: clamp(4.5rem, 15vw, 6rem);
-    margin: 19px 0;
-  }
-  .intro {
-    max-width: 45ch;
-  }
-  .badge-frame {
-    height: clamp(300px, 77vw, 360px);
-  }
-  .hero-actions {
-    margin-top: 21px;
-  }
+  .hero-copy { display: contents; }
+  .hero .kicker, .hero h1, .hero .position { grid-column: 1; }
+  .hero .kicker { margin-top: 26px; font-size: .7rem; letter-spacing: .04em; }
+  .hero .kicker span { width: 12px; flex-shrink: 0; }
+  .hero h1 { font-size: clamp(2.9rem, 10.8vw, 4.5rem); margin: 14px 0; }
+  .badge-frame { grid-column: 2; grid-row: 1 / 4; height: clamp(170px, 45vw, 240px); }
+  .intro, .hero-actions { grid-column: 1 / -1; }
+  .intro { max-width: 45ch; margin-top: 20px; }
+  .hero-actions { margin-top: 21px; }
   .hero-foot {
     font-size: 0.66rem;
     letter-spacing: 0;
