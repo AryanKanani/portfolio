@@ -136,6 +136,13 @@ for (const [width, height, touch, colorScheme] of [
       await expect(page.locator('.still-badge')).toBeHidden({
         timeout: 30000,
       })
+      await expect(page.locator('.still-badge svg text', { hasText: 'BTECH UNDERGRAD' })).toHaveCount(1)
+      const cv = page.getByRole('link', { name: 'Download CV' })
+      const [download] = await Promise.all([page.waitForEvent('download'), cv.click()])
+      expect(download.suggestedFilename()).toBe('Aryan_Kanani_CV.pdf')
+      expect(await download.failure()).toBeNull()
+      const response = await page.request.get(new URL((await cv.getAttribute('href'))!, page.url()).href)
+      expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-')
       const card = page.locator('.drag-area')
       await card.scrollIntoViewIfNeeded()
       await expect(page.locator('.identity')).toHaveText('Aryan Kanani')

@@ -29,4 +29,4 @@ When the website stack is initialized, configure GitHub Actions for pushes and p
 
 ## Website copy
 
-Avoid em dashes in all website content, including metadata and accessibility labels. Rewrite the sentence or use a comma, period or parentheses.
+Avoid em dashes in all website content, including UI copy, metadata, downloads and accessibility labels. Rewrite the sentence or use a comma, period or parentheses.

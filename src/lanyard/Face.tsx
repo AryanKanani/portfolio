@@ -12,7 +12,13 @@ export function Face({ dark = false }: { dark?: boolean }) {
       height="416"
       aria-hidden="true"
     >
-      <rect width="320" height="416" rx="12" fill={paper} />
+      <defs>
+        <mask id="id-slot">
+          <rect width="320" height="416" fill="white" />
+          <rect x="136" y="12" width="48" height="7" rx="3.5" fill="black" />
+        </mask>
+      </defs>
+      <rect mask="url(#id-slot)" width="320" height="416" rx="12" fill={paper} />
       <rect
         x="1"
         y="1"
@@ -23,7 +29,7 @@ export function Face({ dark = false }: { dark?: boolean }) {
         stroke="#77786e"
         strokeWidth="2"
       />
-      <rect x="136" y="12" width="48" height="7" rx="3.5" fill="#282924" />
+      <rect x="136" y="12" width="48" height="7" rx="3.5" fill="none" stroke="#84857c" strokeWidth="1.5" />
       <g fill={ink} fontFamily="monospace" fontSize="11" letterSpacing="1">
         <text x="20" y="48">
           {p.card.label.toUpperCase()}
@@ -76,7 +82,7 @@ export function Face({ dark = false }: { dark?: boolean }) {
         {p.name}
       </text>
       <text x="20" y="303" fontFamily="monospace" fontSize="15" fill={ink}>
-        {p.title.toUpperCase()}
+        {p.card.role}
       </text>
       <path d="M19 324h282" stroke={ink} />
       <g fill={ink}>

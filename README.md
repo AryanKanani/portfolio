@@ -32,7 +32,7 @@ All personal content lives in [portfolio.ts](src/config/portfolio.ts).
 | --- | --- |
 | Introduction and About | Edit `name`, `initials`, `title`, `intro` and `about`. The supplied copy is editable starter text. |
 | Professional links | Set `github`, optional `linkedin`, and the public contact `email`. Adding an email enables the mail link and copy button. The website uses a dedicated contact field independent of Git settings. |
-| Résumé | Put a real PDF in `public/resume/` and set `resume: 'resume/your-file.pdf'`. The header and hero pick it up automatically. With the field omitted, the hero links to Projects. |
+| Résumé | Replace the interim PDF at `public/resume/Aryan_Kanani_CV.pdf` to update the navbar download. To use another filename, set `resume: 'resume/your-file.pdf'`. Setting this field also enables the hero résumé link. |
 | Projects | Replace or remove the sample records. Supply a name, summary, tags and any real source or demo URLs. Omit `sample` on real entries. Optional `image` takes a local public asset path or a URL. |
 | Skills | Edit the list and set `sampleSkills: false` when the list represents your skills. Add new SVG logos to the typed icon mapping in `src/components/Content.tsx` and extend the icon type. |
 | Experience, education, certifications | Add entries to the relevant array. Use `title` for a role, degree or credential, `organization` for the employer, school or issuer, and `dates` for the period. Description, logo and verification URL are optional. Empty lists render a short placeholder. |

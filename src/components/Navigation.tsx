@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Menu, X, Sun, Moon, FileText } from 'lucide-react'
+import { Menu, X, Sun, Moon, Download } from 'lucide-react'
 import { portfolio as p, assetUrl } from '../config/portfolio'
 import { sections } from './Content'
 export function useTheme() {
@@ -97,11 +97,9 @@ export function Navigation({
         ))}
       </nav>
       <div className="nav-actions">
-        {p.resume && (
-          <a className="nav-resume" href={assetUrl(p.resume)}>
-            <FileText size={16} /> Resume
-          </a>
-        )}
+        <a className="nav-resume" href={assetUrl(p.resume ?? 'resume/Aryan_Kanani_CV.pdf')} download>
+          <Download size={16} /> Download CV
+        </a>
         <button
           className="theme-button"
           onClick={toggle}

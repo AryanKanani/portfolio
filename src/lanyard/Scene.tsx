@@ -20,9 +20,25 @@ type Props = {
 }
 const length = 0.39
 const positions = [2.28, 1.89, 1.5, 1.11]
-const halfHeight = 0.97
+const halfHeight = 1.23
 const halfWidth = (halfHeight * 320) / 416
-const attach = halfHeight + 0.12
+const attach = halfHeight + 0.16
+const artScale = 2 * halfHeight / 416
+const slotY = halfHeight - 15.5 * artScale
+// Punch the opening in the backing at the same coordinates as the printed face.
+const backing = new THREE.Shape()
+backing.moveTo(-halfWidth, -halfHeight)
+backing.lineTo(halfWidth, -halfHeight)
+backing.lineTo(halfWidth, halfHeight)
+backing.lineTo(-halfWidth, halfHeight)
+backing.closePath()
+const slot = new THREE.Path()
+const slotRadius = 3.5 * artScale
+const slotEnd = 20.5 * artScale
+slot.absarc(slotEnd, slotY, slotRadius, -Math.PI / 2, Math.PI / 2, false)
+slot.absarc(-slotEnd, slotY, slotRadius, Math.PI / 2, 3 * Math.PI / 2, false)
+slot.closePath()
+backing.holes.push(slot)
 const material = {
   linearDamping: 1.5,
   angularDamping: 2.8,
@@ -216,7 +232,7 @@ function Rig({
       const sin = Math.abs(Math.sin(twist)), cos = Math.abs(Math.cos(twist))
       const reachX = Math.max(Math.abs(pos.x) + halfWidth * cos + halfHeight * sin, 3 * length + 0.08)
       const drop = positions[0] - pos.y + halfHeight * cos + halfWidth * sin
-      const fit = Math.min(size.width / Math.max(3.4, 2 * reachX + 0.3), size.height / Math.max(3.65, drop + 0.18))
+      const fit = Math.min(size.width / Math.max(2.95, 2 * reachX + 0.3), size.height / Math.max(3.65, drop + 0.18))
       camera.zoom = ready.current ? Math.min(fit, THREE.MathUtils.damp(camera.zoom, fit, 4, dt)) : fit
       camera.position.y = positions[0] - size.height / (2 * camera.zoom)
       camera.updateProjectionMatrix()
@@ -276,26 +292,26 @@ function Rig({
         rotation={[0, 0, 0.13]}
       >
         <CuboidCollider args={[halfWidth, halfHeight, 0.027]} mass={0.8} />
-        <mesh>
-          <boxGeometry args={[halfWidth * 2, halfHeight * 2, 0.048]} />
+        <mesh position={[0, 0, -0.024]}>
+          <extrudeGeometry args={[backing, { depth: 0.048, bevelEnabled: false, curveSegments: 8 }]} />
           <meshStandardMaterial color={dark ? '#9a9c91' : '#d7d6cb'} />
         </mesh>
         {texture && (
           <mesh position={[0, 0, 0.026]}>
             <planeGeometry args={[halfWidth * 2, halfHeight * 2]} />
-            <meshBasicMaterial map={texture} toneMapped={false} />
+            <meshBasicMaterial map={texture} alphaTest={0.5} toneMapped={false} />
           </mesh>
         )}
-        <mesh
-          position={[0, halfHeight + 0.036, 0.048]}
-          scale={[0.062, 0.105, 0.03]}
-        >
-          <torusGeometry args={[1, 0.26, 8, 24]} />
-          <meshStandardMaterial
-            color="#abb0a6"
-            metalness={0.55}
-            roughness={0.32}
-          />
+        {/* The strap folds over a pin. The tilted wire loop passes through
+            the printed slot and returns behind the badge. */}
+        <mesh position={[0, attach, 0]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.026, 0.026, 0.19, 12]} />
+          <meshStandardMaterial color="#bbbbaf" metalness={0.52} roughness={0.28} />
+        </mesh>
+        <mesh position={[0, (attach + slotY) / 2, 0]} rotation={[0, 0.92, 0]}
+          scale={[0.077, (attach - slotY) / 2, 0.077]}>
+          <torusGeometry args={[1, 0.13, 12, 40]} />
+          <meshStandardMaterial color="#c1c3b7" metalness={0.55} roughness={0.24} />
         </mesh>
       </RigidBody>
       <Strap points={points} dark={dark} />

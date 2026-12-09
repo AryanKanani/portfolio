@@ -304,9 +304,10 @@ h1 i {
 }
 .still-badge {
   position: absolute;
-  top: 26%;
+  top: 22%;
   width: auto;
-  height: 59%;
+  height: 68%;
+  max-width: 83%;
   aspect-ratio: 320/416;
   left: 50%;
   transform: translateX(-50%) rotate(8deg);
@@ -319,7 +320,7 @@ h1 i {
 }
 .still-strap {
   position: absolute;
-  bottom: 99%;
+  bottom: 103%;
   left: calc(50% - 9px);
   height: 80%;
   width: 18px;
@@ -330,22 +331,23 @@ h1 i {
   position: absolute;
   z-index: 1;
   left: calc(50% - 7px);
-  top: -7%;
+  top: -4.3%;
   width: 14px;
-  height: 12%;
+  height: 8.3%;
   border: 3px solid #85857f;
   border-radius: 6px;
-  background: linear-gradient(90deg, #777, #d4d4ca, #777);
-  box-shadow: inset 0 -6px #363731;
+  background: transparent;
+  box-shadow: inset 1px 0 #dbdcd1, 1px 0 #52544c;
 }
 .concealed {
   visibility: hidden;
 }
 .activate-card {
   position: absolute;
-  top: 26%;
+  top: 22%;
   left: 50%;
-  height: 59%;
+  height: 68%;
+  max-width: 83%;
   aspect-ratio: 320 / 416;
   transform: translateX(-50%) rotate(8deg);
   transform-origin: top center;
@@ -686,13 +688,18 @@ footer > a {
 @media (max-width: 370px) {
   .identity {
     font-size: 1rem;
-    gap: 7px;
+    white-space: nowrap;
   }
   .nav-actions {
     gap: 4px;
   }
   .nav-resume {
     font-size: 0.75rem;
+    white-space: nowrap;
+    padding-inline: 2px;
+  }
+  .nav-actions button {
+    width: 34px;
   }
   .nav-resume svg {
     display: none;

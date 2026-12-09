@@ -16,6 +16,7 @@ export interface Entry {
   logo?: string
 }
 export interface CardDesign {
+  role: string
   label: string
   field: string
   code: string
@@ -87,6 +88,7 @@ export const portfolio: Portfolio = {
   education: [],
   achievements: [],
   card: {
+    role: 'BTECH UNDERGRAD',
     label: 'Student identification',
     field: 'Artificial intelligence / Machine learning',
     code: 'AK · ML',
