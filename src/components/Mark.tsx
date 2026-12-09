@@ -39,10 +39,3 @@ export function Ridge({ className }: { className?: string }) {
     </svg>
   )
 }
-export function Monogram({ initials }: { initials: string }) {
-  return (
-    <span aria-hidden="true" className="monogram">
-      {initials}
-    </span>
-  )
-}

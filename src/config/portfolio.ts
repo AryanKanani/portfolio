@@ -93,7 +93,7 @@ export const portfolio: Portfolio = {
     variant: 'standard',
   },
   seo: {
-    title: 'Aryan Kanani — AI / ML Student',
+    title: 'Aryan Kanani | AI / ML Student',
     description:
       'The personal portfolio of Aryan Kanani, a college student exploring artificial intelligence and machine learning.',
   },

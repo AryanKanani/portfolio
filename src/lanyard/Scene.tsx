@@ -157,7 +157,9 @@ function Rig({
       if (!dragging.current || !node.hasPointerCapture(e.pointerId)) return
       target.current.copy(world(e)).sub(offset)
       target.current.x = THREE.MathUtils.clamp(target.current.x, -1.12, 1.12)
-      target.current.y = THREE.MathUtils.clamp(target.current.y, -0.19, 1.05)
+      // Leave room above the grab target for a rotated corner and spring overshoot.
+      const maxLift = positions[0] - Math.hypot(halfHeight, halfWidth) - 0.6
+      target.current.y = THREE.MathUtils.clamp(target.current.y, -0.19, maxLift)
       target.current.z = 0
     }
     function down(e: PointerEvent) {
@@ -208,6 +210,18 @@ function Rig({
     }
     ;[anchor, a, b].forEach((body, i) => points[i].copy(linkPosition(body)))
     points[3].set(0, attach, 0).applyQuaternion(q).add(pos)
+    // Keep the suspension point on the navbar while fitting the rotated card
+    // and strap into the space reserved for them. Ease back to resting zoom.
+    if (camera instanceof THREE.OrthographicCamera) {
+      const sin = Math.abs(Math.sin(twist)), cos = Math.abs(Math.cos(twist))
+      const reachX = Math.max(Math.abs(pos.x) + halfWidth * cos + halfHeight * sin, 3 * length + 0.08)
+      const drop = positions[0] - pos.y + halfHeight * cos + halfWidth * sin
+      const fit = Math.min(size.width / Math.max(3.4, 2 * reachX + 0.3), size.height / Math.max(3.65, drop + 0.18))
+      camera.zoom = ready.current ? Math.min(fit, THREE.MathUtils.damp(camera.zoom, fit, 4, dt)) : fit
+      camera.position.y = positions[0] - size.height / (2 * camera.zoom)
+      camera.updateProjectionMatrix()
+      camera.updateMatrixWorld()
+    }
     if (hit.current) {
       const center = pos.clone().project(camera)
       const scale =
@@ -239,7 +253,9 @@ function Rig({
         type="fixed"
         colliders={false}
         position={[0, positions[0], 0]}
-      />
+      >
+        <CuboidCollider args={[4, 0.1, 0.4]} position={[0, -0.12, 0]} />
+      </RigidBody>
       {[a, b, end].map((r, i) => (
         <RigidBody
           ref={r}
@@ -286,17 +302,6 @@ function Rig({
     </>
   )
 }
-function CameraFit() {
-  const { camera, size } = useThree()
-  useEffect(() => {
-    if (camera instanceof THREE.OrthographicCamera) {
-      camera.zoom = Math.min(size.height / 3.5, size.width / 3.1)
-      camera.position.y = positions[0] - size.height / (2 * camera.zoom)
-      camera.updateProjectionMatrix()
-    }
-  }, [size, camera])
-  return null
-}
 export default function Scene(props: Props) {
   const hit = useRef<HTMLDivElement>(null)
   return (
@@ -308,7 +313,6 @@ export default function Scene(props: Props) {
         frameloop={props.visible ? 'always' : 'never'}
         gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
       >
-        <CameraFit />
         <ambientLight intensity={props.dark ? 1.8 : 2} />
         <directionalLight position={[-3, 4, 5]} intensity={2} />
         <Physics

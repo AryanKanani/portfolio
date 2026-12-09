@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Menu, X, Sun, Moon, FileText } from 'lucide-react'
 import { portfolio as p, assetUrl } from '../config/portfolio'
-import { Monogram } from './Mark'
 import { sections } from './Content'
 export function useTheme() {
   const [dark, setDark] = useState(false)
@@ -84,8 +83,7 @@ export function Navigation({
   return (
     <header className="nav" ref={header}>
       <a className="identity" href="#top" onClick={() => setOpen(false)}>
-        <Monogram initials={p.initials} />
-        <span>{p.name}</span>
+        {p.name}
       </a>
       <nav aria-label="Primary" className="desktop-nav">
         {['About', 'Projects', 'Contact'].map((s) => (

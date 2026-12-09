@@ -116,14 +116,16 @@ test('WebGL initialization failure keeps the illustrated static card and profess
   await expect(page.locator('.still-badge')).toBeVisible()
   await expect(page.getByRole('link', { name: 'View projects' })).toBeVisible()
 })
-for (const touch of [false, true]) {
+for (const [width, height, touch, colorScheme] of [
+  [1366, 900, false, 'light'], [844, 390, false, 'dark'],
+  [390, 844, true, 'dark'], [320, 568, true, 'light'],
+] as const) {
   test(
-    (touch ? 'touch' : 'mouse') + ' drag, release and settle',
+    colorScheme + ' ' + width + 'px drag, release and settle',
     async ({ browser }) => {
       const context = await browser.newContext({
-        viewport: touch
-          ? { width: 390, height: 844 }
-          : { width: 1366, height: 900 },
+        viewport: { width, height },
+        colorScheme,
         hasTouch: touch,
       })
       const page = await context.newPage()
@@ -136,6 +138,24 @@ for (const touch of [false, true]) {
       })
       const card = page.locator('.drag-area')
       await card.scrollIntoViewIfNeeded()
+      await expect(page.locator('.identity')).toHaveText('Aryan Kanani')
+      expect(await page.title()).not.toContain('\u2014')
+      expect(await page.locator('body').innerText()).not.toContain('\u2014')
+      const bounds = await page.evaluateHandle(() => {
+        const result = { clipped: false, overflow: false, edge: '' }
+        const sample = () => {
+          const card = document.querySelector('.drag-area')
+          const canvas = document.querySelector('canvas')
+          if (!card || !canvas) return
+          const r = card.getBoundingClientRect(), c = canvas.getBoundingClientRect()
+          result.clipped ||= r.left < c.left - 1 || r.right > c.right + 1 || r.bottom > c.bottom + 1 || r.top < c.top - 1
+          if (result.clipped && !result.edge) result.edge = JSON.stringify([r.toJSON(), c.toJSON()])
+          result.overflow ||= document.documentElement.scrollWidth > innerWidth
+          requestAnimationFrame(sample)
+        }
+        sample()
+        return result
+      })
       const before = (await card.boundingBox())!
       const x = before.x + before.width / 2,
         y = before.y + before.height / 2
@@ -162,6 +182,12 @@ for (const touch of [false, true]) {
       await expect
         .poll(async () => Math.abs((await card.boundingBox())!.x - before.x))
         .toBeGreaterThan(10)
+      for (const dx of [-width, width]) {
+        const point = { x: Math.max(2, Math.min(width - 2, x + dx)), y: Math.max(2, y - 120) }
+        if (touch) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [point] })
+        else await page.mouse.move(point.x, point.y)
+        await page.waitForTimeout(450)
+      }
       if (touch)
         await cdp.send('Input.dispatchTouchEvent', {
           type: 'touchEnd',
@@ -170,6 +196,7 @@ for (const touch of [false, true]) {
       else await page.mouse.up()
       await expect(card).not.toHaveAttribute('data-dragging', 'true')
       await page.waitForTimeout(3000)
+      expect(await bounds.jsonValue()).toEqual({ clipped: false, overflow: false, edge: '' })
       const resting = (await card.boundingBox())!
       await page.waitForTimeout(400)
       expect(Math.abs((await card.boundingBox())!.x - resting.x)).toBeLessThan(

@@ -26,3 +26,7 @@ Preserve legitimate human attribution and existing commit metadata. Never impers
 ## Continuous integration
 
 When the website stack is initialized, configure GitHub Actions for pushes and pull requests. Use the committed lockfile for reproducible installation and dependency caching. Run linting, TypeScript checks, automated tests and a production build. Keep validation jobs read-only and avoid automated commits.
+
+## Website copy
+
+Avoid em dashes in all website content, including metadata and accessibility labels. Rewrite the sentence or use a comma, period or parentheses.

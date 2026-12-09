@@ -101,27 +101,13 @@ button,
   gap: 24px;
 }
 .identity {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  padding-block: 8px;
   font-size: 1.2rem;
   line-height: 1;
   font-weight: 700;
   letter-spacing: -0.06em;
   text-decoration: none;
   margin-right: auto;
-}
-.monogram {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  background: var(--ink);
-  color: var(--bg);
-  font-weight: 700;
-  letter-spacing: -0.11em;
-  padding-right: 3px;
-  transform: rotate(-3deg);
 }
 .desktop-nav,
 .nav-actions,
@@ -305,14 +291,16 @@ h1 i {
 .badge-frame {
   position: relative;
   align-self: start;
-  height: clamp(380px, 35vw, 500px);
+  height: clamp(400px, 37vw, 530px);
   margin: 0;
   isolation: isolate;
-  overflow: hidden;
 }
 .badge-stage {
   position: absolute;
   inset: 0;
+}
+.badge-stage:has(.still-badge:not(.concealed)) {
+  overflow: clip;
 }
 .still-badge {
   position: absolute;
@@ -367,7 +355,7 @@ h1 i {
 }
 .live-scene {
   position: absolute;
-  inset: 0;
+  inset: 0 -4px;
   pointer-events: none;
 }
 .drag-area {
@@ -624,7 +612,7 @@ footer > a {
     gap: 16px;
   }
   .badge-frame {
-    height: 330px;
+    height: 355px;
   }
 }
 @media (max-width: 630px) {
@@ -673,7 +661,7 @@ footer > a {
   .hero .kicker { margin-top: 26px; font-size: .7rem; letter-spacing: .04em; }
   .hero .kicker span { width: 12px; flex-shrink: 0; }
   .hero h1 { font-size: clamp(2.9rem, 10.8vw, 4.5rem); margin: 14px 0; }
-  .badge-frame { grid-column: 2; grid-row: 1 / 4; height: clamp(170px, 45vw, 240px); }
+  .badge-frame { grid-column: 2; grid-row: 1 / 4; height: clamp(185px, 49vw, 260px); }
   .intro, .hero-actions { grid-column: 1 / -1; }
   .intro { max-width: 45ch; margin-top: 20px; }
   .hero-actions { margin-top: 21px; }
