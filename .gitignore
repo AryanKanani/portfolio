@@ -1,0 +1,39 @@
+# Dependencies and generated output
+node_modules/
+dist/
+build/
+out/
+coverage/
+.next/
+.nuxt/
+.output/
+.astro/
+.vercel/
+
+# Environment files and local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Tool caches and logs
+.cache/
+.parcel-cache/
+.turbo/
+.vite/
+.eslintcache
+*.tsbuildinfo
+*.log
+
+# Temporary, OS and editor files
+tmp/
+temp/
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
