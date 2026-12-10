@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Menu, X, Sun, Moon, Download } from 'lucide-react'
 import { portfolio as p, assetUrl } from '../config/portfolio'
-import { sections } from './Content'
+import { sectionId, sections } from './Content'
 export function useTheme() {
   const [dark, setDark] = useState(false)
   useEffect(() => {
@@ -121,12 +121,12 @@ export function Navigation({
       <nav id="mobile-menu" aria-label="All sections" hidden={!open}>
         {sections.map((s) => (
           <a
-            href={'#' + s.toLowerCase()}
+            href={'#' + sectionId(s)}
             key={s}
             onClick={() => {
               setOpen(false)
               requestAnimationFrame(() => {
-                const section = document.getElementById(s.toLowerCase())
+                const section = document.getElementById(sectionId(s))
                 section?.setAttribute('tabindex', '-1')
                 section?.focus({ preventScroll: true })
               })

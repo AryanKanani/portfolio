@@ -113,7 +113,7 @@ export function App() {
         </Section>
         <Entries title="Experience" items={p.experience} />
         <Entries title="Education" items={p.education} />
-        <Entries title="Achievements" items={p.achievements} />
+        <Entries title="Leadership & Activities" items={p.activities} />
         <Contact />
       </main>
       <footer>

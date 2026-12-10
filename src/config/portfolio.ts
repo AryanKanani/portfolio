@@ -36,12 +36,23 @@ export interface Portfolio {
   projects: Project[]
   skills: {
     name: string
-    icon: 'python' | 'numpy' | 'pandas' | 'pytorch' | 'jupyter' | 'scikitlearn'
+    icon:
+      | 'python'
+      | 'numpy'
+      | 'pandas'
+      | 'pytorch'
+      | 'scikitlearn'
+      | 'postgresql'
+      | 'sql'
+      | 'fastapi'
+      | 'c'
+      | 'cplusplus'
+      | 'tensorflow'
   }[]
   sampleSkills: boolean
   experience: Entry[]
   education: Entry[]
-  achievements: Entry[]
+  activities: Entry[]
   card: CardDesign
   seo: {
     title: string
@@ -53,40 +64,80 @@ export interface Portfolio {
 export const portfolio: Portfolio = {
   name: 'Aryan Kanani',
   initials: 'AK',
-  title: 'AI / ML Student',
+  title: 'ICT Undergraduate | TinyML & Edge AI',
   intro:
-    'I’m a college student exploring artificial intelligence, machine learning, and the ideas that connect them.',
+    'I study Information and Communication Technology at Dhirubhai Ambani University. My research explores how small devices can recognize speech and intent while running offline.',
   about:
-    'I’m interested in how machines learn from data. This portfolio is a place to share my projects, what I’m studying, and the questions I’m exploring along the way.',
+    'I’m interested in how model size and power constraints shape the way we build machine learning systems. My work spans compact models for microcontrollers and convolutional networks that recover detail in degraded images.',
   github: 'https://github.com/AryanKanani',
+  email: 'aryankanani.1828@gmail.com',
   projects: [
     {
-      name: 'Machine learning study',
+      name: 'AI-Based Restoration of Degraded Images',
       summary:
-        'A space for a learning problem, the approach taken, and what the results revealed.',
-      tags: ['Modeling', 'Evaluation'],
-      sample: true,
+        'Built a 3.74M-parameter convolutional neural network to restore noisy, downsampled images. It achieved 28.57 dB PSNR and 0.787 SSIM on held-out validation images.',
+      tags: ['Python', 'NumPy', 'PyTorch', 'LPIPS'],
     },
     {
-      name: 'Data exploration',
+      name: 'Airline Reservation System',
       summary:
-        'A space for a dataset, a question worth investigating, and the patterns found in the analysis.',
-      tags: ['Analysis', 'Visualization'],
-      sample: true,
+        'Designed a normalized PostgreSQL database with SQL views and stored procedures for flight search, passenger booking, ticket management, and reporting.',
+      tags: ['PostgreSQL', 'SQL', 'Python', 'FastAPI'],
     },
   ],
-  sampleSkills: true,
+  sampleSkills: false,
   skills: [
     { name: 'Python', icon: 'python' },
-    { name: 'NumPy', icon: 'numpy' },
-    { name: 'pandas', icon: 'pandas' },
     { name: 'PyTorch', icon: 'pytorch' },
-    { name: 'Jupyter', icon: 'jupyter' },
+    { name: 'NumPy', icon: 'numpy' },
+    { name: 'PostgreSQL', icon: 'postgresql' },
+    { name: 'SQL', icon: 'sql' },
+    { name: 'FastAPI', icon: 'fastapi' },
+    { name: 'C', icon: 'c' },
+    { name: 'C++', icon: 'cplusplus' },
+    { name: 'TensorFlow', icon: 'tensorflow' },
+    { name: 'pandas', icon: 'pandas' },
     { name: 'scikit-learn', icon: 'scikitlearn' },
   ],
-  experience: [],
-  education: [],
-  achievements: [],
+  experience: [
+    {
+      title: 'Research Intern',
+      organization: 'Dhirubhai Ambani University',
+      dates: 'June to December 2026',
+      description:
+        'Research on offline keyword spotting, speech recognition, and intent classification for low-power microcontrollers. Work includes dataset preparation, feature extraction, and model evaluation.',
+    },
+  ],
+  education: [
+    {
+      title: 'B.Tech in Information and Communication Technology',
+      organization: 'Dhirubhai Ambani University',
+      dates: 'Expected July 2028',
+      description: 'Gandhinagar, Gujarat',
+    },
+    {
+      title: 'Higher Secondary Education (Class XII)',
+      organization: 'P.V. Modi High School',
+      dates: 'May 2024',
+      description: 'Jamnagar, Gujarat',
+    },
+  ],
+  activities: [
+    {
+      title: 'Volunteer',
+      organization: 'Pratibha Foundation',
+      dates: 'December 2025 to January 2026',
+      description:
+        'Helped organize community outreach and awareness programs, coordinated event logistics and participant registration, and supported distribution of educational materials.',
+    },
+    {
+      title: 'Member',
+      organization: 'Business Club, Dhirubhai Ambani University',
+      dates: 'July 2025 to January 2026',
+      description:
+        'Helped organize an eChai entrepreneurship networking event for students, startup founders, and industry professionals.',
+    },
+  ],
   card: {
     role: 'BTECH UNDERGRAD',
     label: 'Student identification',
@@ -95,9 +146,9 @@ export const portfolio: Portfolio = {
     variant: 'standard',
   },
   seo: {
-    title: 'Aryan Kanani | AI / ML Student',
+    title: 'Aryan Kanani | ICT Undergraduate and TinyML Research',
     description:
-      'The personal portfolio of Aryan Kanani, a college student exploring artificial intelligence and machine learning.',
+      'Portfolio of Aryan Kanani, an ICT undergraduate at Dhirubhai Ambani University researching TinyML and Edge AI. Projects include image restoration and a PostgreSQL reservation system.',
   },
 }
 export function assetUrl(path: string) {

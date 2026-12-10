@@ -6,7 +6,7 @@ const titles = [
   'Skills',
   'Experience',
   'Education',
-  'Achievements',
+  'Activities',
   'Contact',
 ]
 async function open(page: Page) {
@@ -20,6 +20,10 @@ test('prerendered document contains the complete portfolio without JavaScript', 
   for (const title of titles)
     expect(html).toContain('id="' + title.toLowerCase() + '"')
   expect(html).toContain('property="og:title"')
+  expect(html).toContain('28.57 dB PSNR and 0.787 SSIM')
+  expect(html).toContain('Expected July 2028')
+  expect(html).toContain('Pratibha Foundation')
+  expect(html).not.toContain('Sample technologies')
   expect(html).not.toContain('<!--portfolio-->')
 })
 for (const [width, height] of [
@@ -76,9 +80,9 @@ test('theme, keyboard, mobile navigation, skills and top link', async ({
   await menu.click()
   await page
     .getByRole('navigation', { name: 'All sections' })
-    .getByText('Skills')
+    .getByText('Leadership & Activities')
     .click()
-  await expect(page).toHaveURL(/#skills$/)
+  await expect(page).toHaveURL(/#activities$/)
   const python = page.getByRole('button', { name: 'Python', exact: true })
   await python.click()
   await expect(python).toHaveAttribute('aria-pressed', 'true')

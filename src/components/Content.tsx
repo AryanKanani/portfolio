@@ -3,7 +3,8 @@ import {
   ArrowUpRight,
   BookOpen,
   BriefcaseBusiness,
-  Award,
+  Users,
+  Database,
   Copy,
   Check,
   Mail,
@@ -13,8 +14,12 @@ import {
   siNumpy,
   siPandas,
   siPytorch,
-  siJupyter,
   siScikitlearn,
+  siPostgresql,
+  siFastapi,
+  siC,
+  siCplusplus,
+  siTensorflow,
 } from 'simple-icons'
 import { portfolio as p, assetUrl } from '../config/portfolio'
 import type { Entry, Project } from '../config/portfolio'
@@ -25,10 +30,13 @@ export const sections = [
   'Skills',
   'Experience',
   'Education',
-  'Achievements',
+  'Leadership & Activities',
   'Contact',
 ] as const
 type Title = (typeof sections)[number]
+export function sectionId(title: Title) {
+  return title === 'Leadership & Activities' ? 'activities' : title.toLowerCase()
+}
 export function Section({
   title,
   children,
@@ -36,7 +44,7 @@ export function Section({
   title: Title
   children: ReactNode
 }) {
-  const id = title.toLowerCase()
+  const id = sectionId(title)
   return (
     <section id={id} className="section" aria-labelledby={id + '-title'}>
       <div className="section-heading">
@@ -95,8 +103,12 @@ const icons = {
   numpy: siNumpy,
   pandas: siPandas,
   pytorch: siPytorch,
-  jupyter: siJupyter,
   scikitlearn: siScikitlearn,
+  postgresql: siPostgresql,
+  fastapi: siFastapi,
+  c: siC,
+  cplusplus: siCplusplus,
+  tensorflow: siTensorflow,
 }
 export function Skills() {
   const [selected, setSelected] = useState('')
@@ -117,9 +129,13 @@ export function Skills() {
             }}
             onClick={() => setSelected(selected === s.name ? '' : s.name)}
           >
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d={icons[s.icon].path} />
-            </svg>
+            {s.icon === 'sql' ? (
+              <Database aria-hidden="true" />
+            ) : (
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d={icons[s.icon].path} />
+              </svg>
+            )}
             <span aria-hidden="true">{s.name}</span>
           </button>
         ))}
@@ -130,7 +146,7 @@ export function Skills() {
 const entryIcons = {
   Experience: BriefcaseBusiness,
   Education: BookOpen,
-  Achievements: Award,
+  'Leadership & Activities': Users,
 }
 export function Entries({
   title,
@@ -167,7 +183,7 @@ export function Entries({
               ? 'Education details'
               : title === 'Experience'
                 ? 'Experience details'
-                : 'Achievements and certifications'}{' '}
+                : 'Leadership and activities'}{' '}
             will appear here.
           </p>
         </div>
