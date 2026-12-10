@@ -50,6 +50,8 @@ for (const [width, height] of [
     for (const theme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: theme })
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
+      await expect(page.locator('.nav')).not.toContainText('Aryan Kanani')
+      await expect(page.locator('.hero .position')).toHaveText('Third Year ICT Undergraduate')
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
@@ -219,7 +221,6 @@ for (const [width, height, touch, colorScheme] of [
         })).toBeCloseTo(2, 1)
       }
       await card.scrollIntoViewIfNeeded()
-      await expect(page.locator('.identity')).toHaveText('Aryan Kanani')
       expect(await page.title()).not.toContain('\u2014')
       expect(await page.locator('body').innerText()).not.toContain('\u2014')
       const bounds = await page.evaluateHandle(() => {

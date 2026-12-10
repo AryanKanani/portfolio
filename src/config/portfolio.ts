@@ -55,7 +55,7 @@ export interface Portfolio {
 export const portfolio: Portfolio = {
   name: 'Aryan Kanani',
   initials: 'AK',
-  title: 'ICT Undergraduate',
+  title: 'Third Year ICT Undergraduate',
   about:
     "I'm an ICT undergrad passionate about building reliable software and integrating AI/ML into practical applications. I love working on side projects and tinkering with new technologies.",
   github: 'https://github.com/AryanKanani',

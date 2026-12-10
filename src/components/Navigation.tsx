@@ -82,9 +82,6 @@ export function Navigation({
   }, [open])
   return (
     <header className="nav" ref={header}>
-      <a className="identity" href="#top" onClick={() => setOpen(false)}>
-        {p.name}
-      </a>
       <nav aria-label="Primary" className="desktop-nav">
         {['About', 'Projects', 'Contact'].map((s) => (
           <a

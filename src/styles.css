@@ -59,7 +59,6 @@ figure {
 h1,
 h2,
 h3,
-.identity,
 footer > a {
   font-family: var(--display);
 }
@@ -99,15 +98,6 @@ button,
   align-items: center;
   padding: 0 14px 0 18px;
   gap: 24px;
-}
-.identity {
-  padding-block: 8px;
-  font-size: 1.2rem;
-  line-height: 1;
-  font-weight: 700;
-  letter-spacing: -0.06em;
-  text-decoration: none;
-  margin-right: auto;
 }
 .desktop-nav,
 .nav-actions,
@@ -156,6 +146,7 @@ footer,
   text-decoration: underline;
 }
 .nav-actions {
+  margin-left: auto;
   gap: 8px;
   border-left: var(--line);
   padding-left: 16px;
@@ -659,10 +650,6 @@ footer > a {
   }
 }
 @media (max-width: 370px) {
-  .identity {
-    font-size: 1rem;
-    white-space: nowrap;
-  }
   .nav-actions {
     gap: 4px;
   }
