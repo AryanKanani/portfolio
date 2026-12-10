@@ -4,6 +4,10 @@ import {
   BriefcaseBusiness,
   Users,
   Database,
+  ChartLine,
+  Cloud,
+  CodeXml,
+  Languages,
   Copy,
   Check,
   Mail,
@@ -19,9 +23,21 @@ import {
   siC,
   siCplusplus,
   siTensorflow,
+  siReact,
+  siTailwindcss,
+  siSupabase,
+  siNeon,
+  siVercel,
+  siRender,
+  siGit,
+  siGithub,
+  siPostman,
+  siLinux,
+  siPytest,
+  siAutocad,
 } from 'simple-icons'
 import { portfolio as p, assetUrl } from '../config/portfolio'
-import type { Entry, Project } from '../config/portfolio'
+import type { Entry, Project, SkillIcon } from '../config/portfolio'
 import type { ReactNode } from 'react'
 export const sections = [
   'About',
@@ -107,26 +123,50 @@ const icons = {
   c: siC,
   cplusplus: siCplusplus,
   tensorflow: siTensorflow,
-}
+  react: siReact,
+  tailwindcss: siTailwindcss,
+  supabase: siSupabase,
+  neon: siNeon,
+  vercel: siVercel,
+  render: siRender,
+  git: siGit,
+  github: siGithub,
+  postman: siPostman,
+  linux: siLinux,
+  pytest: siPytest,
+  autocad: siAutocad,
+  sql: Database,
+  matplotlib: ChartLine,
+  aws: Cloud,
+  vscode: CodeXml,
+  spoken: Languages,
+} satisfies Record<SkillIcon, unknown>
 export function Skills() {
   return (
-    <>
-      {p.sampleSkills && <p className="secondary">Sample technologies</p>}
-      <ul className="skills" role="list">
-        {p.skills.map((s) => (
-          <li className="skill" key={s.name}>
-            {s.icon === 'sql' ? (
-              <Database aria-hidden="true" />
-            ) : (
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d={icons[s.icon].path} />
-              </svg>
-            )}
-            <span>{s.name}</span>
-          </li>
-        ))}
-      </ul>
-    </>
+    <div className="skill-groups">
+      {p.skillGroups.map(({ title, items }) => (
+        <div className="skill-group" key={title}>
+          <h3>{title}</h3>
+          <ul className="skills" role="list" aria-label={title}>
+            {items.map(({ name, icon }) => {
+              const Icon = icons[icon]
+              return (
+                <li className="skill" key={name}>
+                  {'path' in Icon ? (
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d={Icon.path} />
+                    </svg>
+                  ) : (
+                    <Icon aria-hidden="true" />
+                  )}
+                  <span>{name}</span>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      ))}
+    </div>
   )
 }
 const entryIcons = {

@@ -89,23 +89,13 @@ export function Face({ dark = false }: { dark?: boolean }) {
         {Array.from({ length: 55 }, (_, i) => (
           <rect
             key={i}
-            x={20 + i * 3.3}
+            x={20 + i * 5.1}
             y="341"
             width={i % 5 === 0 ? 2.8 : i % 3 === 0 ? 2 : 1.2}
             height="33"
           />
         ))}
       </g>
-      <text
-        x="300"
-        y="365"
-        textAnchor="end"
-        fontFamily="monospace"
-        fontSize="15"
-        fill={ink}
-      >
-        {p.card.code}
-      </text>
       <text x="20" y="397" fontFamily="monospace" fontSize="10" fill={ink}>
         {p.card.field.toUpperCase()}
       </text>

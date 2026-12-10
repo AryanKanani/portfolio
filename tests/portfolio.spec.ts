@@ -23,6 +23,7 @@ test('prerendered document contains the complete portfolio without JavaScript', 
   expect(html).toContain('integrating AI/ML into practical applications')
   expect(html).not.toContain('id="education"')
   expect(html).toContain('Pratibha Foundation')
+  expect(html).not.toMatch(/AK · ML|TinyML|Edge AI/i)
   expect(html).not.toContain('Sample technologies')
   expect(html).not.toContain('<!--portfolio-->')
 })
@@ -52,6 +53,13 @@ for (const [width, height] of [
         ),
       ).toBe(true)
       await expect(page.locator('canvas')).toHaveCount(0)
+      const activityIcons = await page.locator('#activities .entry > svg').evaluateAll(
+        (icons) => icons.map((icon) => {
+          const { width, height } = icon.getBoundingClientRect()
+          return [width, height]
+        }),
+      )
+      expect(activityIcons).toEqual([[24, 24], [24, 24]])
       if (width === 1440 || width === 390) {
         await mkdir('test-results/screenshots', { recursive: true })
         await page.screenshot({
@@ -86,6 +94,16 @@ test('theme, keyboard, mobile navigation, skills and top link', async ({
   const python = page.locator('#skills').getByRole('listitem').filter({ hasText: /^Python$/ })
   await expect(python.getByText('Python', { exact: true })).toBeVisible()
   await expect(python.locator('svg')).toBeVisible()
+  const skillGroups = page.locator('#skills')
+  for (const [group, skills] of [
+    ['Programming Languages', ['Python', 'C++', 'C', 'SQL']],
+    ['Frameworks & Libraries', ['React.js', 'FastAPI', 'Tailwind CSS', 'TensorFlow', 'PyTorch', 'NumPy', 'pandas', 'scikit-learn', 'Matplotlib']],
+    ['Cloud & Databases', ['PostgreSQL', 'Supabase', 'Neon DB', 'Vercel', 'Render', 'AWS']],
+    ['Developer Tools', ['Git', 'GitHub', 'VS Code', 'Postman', 'Linux', 'pytest', 'AutoCAD']],
+    ['Spoken Languages', ['English', 'Hindi', 'Gujarati']],
+  ] as const) {
+    await expect(skillGroups.getByRole('list', { name: group }).getByRole('listitem')).toHaveText([...skills])
+  }
   await page.getByRole('link', { name: 'Back to top' }).click()
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
   await expect(page.getByRole('link', { name: /resume/i })).toHaveCount(0)

@@ -34,7 +34,7 @@ All personal content lives in [portfolio.ts](src/config/portfolio.ts).
 | Professional links | Set `github`, optional `linkedin`, and the public contact `email`. Adding an email enables the mail link and copy button. The website uses a dedicated contact field independent of Git settings. |
 | Résumé | Replace the PDF at `public/resume/Aryan_Kanani_CV.pdf` to update the navbar CV link. To use another filename, set `resume: 'resume/your-file.pdf'`. Setting this field also enables the hero résumé link. Both CV links open in a new tab. |
 | Projects | Replace or remove the sample records. Supply a name, summary, tags and any real source or demo URLs. Omit `sample` on real entries. Optional `image` takes a local public asset path or a URL. |
-| Skills | Edit the list and set `sampleSkills: false` when the list represents your skills. Add new SVG logos to the typed icon mapping in `src/components/Content.tsx` and extend the icon type. |
+| Skills | Edit `skillGroups` to add or reorder categories and their skills. Extend `SkillIcon` and the icon mapping in `src/components/Content.tsx` to add a logo or symbol. |
 | Experience and activities | Add entries to the relevant array. Use `title` for a role, `organization` for the group, and `dates` for the period. Description, logo and verification URL are optional. Empty lists render a short placeholder. |
 | Search and sharing | Edit `seo`. Set an absolute HTTPS `canonical` to the final page URL, including its deployment subdirectory and trailing slash, to generate the canonical link and sitemap. Set `socialImage` to a real sharing image. |
 

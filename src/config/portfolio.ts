@@ -19,10 +19,16 @@ export interface CardDesign {
   role: string
   label: string
   field: string
-  code: string
   variant: 'standard' | 'retro'
   photo?: string
 }
+export type SkillIcon =
+  | 'python' | 'cplusplus' | 'c' | 'sql'
+  | 'react' | 'fastapi' | 'tailwindcss' | 'tensorflow' | 'pytorch'
+  | 'numpy' | 'pandas' | 'scikitlearn' | 'matplotlib'
+  | 'postgresql' | 'supabase' | 'neon' | 'vercel' | 'render' | 'aws'
+  | 'git' | 'github' | 'vscode' | 'postman' | 'linux' | 'pytest' | 'autocad'
+  | 'spoken'
 export interface Portfolio {
   name: string
   initials: string
@@ -33,22 +39,10 @@ export interface Portfolio {
   email?: string
   resume?: string
   projects: Project[]
-  skills: {
-    name: string
-    icon:
-      | 'python'
-      | 'numpy'
-      | 'pandas'
-      | 'pytorch'
-      | 'scikitlearn'
-      | 'postgresql'
-      | 'sql'
-      | 'fastapi'
-      | 'c'
-      | 'cplusplus'
-      | 'tensorflow'
+  skillGroups: {
+    title: string
+    items: { name: string; icon: SkillIcon }[]
   }[]
-  sampleSkills: boolean
   experience: Entry[]
   activities: Entry[]
   card: CardDesign
@@ -62,7 +56,7 @@ export interface Portfolio {
 export const portfolio: Portfolio = {
   name: 'Aryan Kanani',
   initials: 'AK',
-  title: 'ICT Undergraduate | TinyML & Edge AI',
+  title: 'ICT Undergraduate',
   about:
     "I'm an ICT undergrad passionate about building reliable software and integrating AI/ML into practical applications. I love working on side projects and tinkering with new technologies.",
   github: 'https://github.com/AryanKanani',
@@ -84,19 +78,61 @@ export const portfolio: Portfolio = {
       source: 'https://github.com/AryanKanani/FlightBase',
     },
   ],
-  sampleSkills: false,
-  skills: [
-    { name: 'Python', icon: 'python' },
-    { name: 'PyTorch', icon: 'pytorch' },
-    { name: 'NumPy', icon: 'numpy' },
-    { name: 'PostgreSQL', icon: 'postgresql' },
-    { name: 'SQL', icon: 'sql' },
-    { name: 'FastAPI', icon: 'fastapi' },
-    { name: 'C', icon: 'c' },
-    { name: 'C++', icon: 'cplusplus' },
-    { name: 'TensorFlow', icon: 'tensorflow' },
-    { name: 'pandas', icon: 'pandas' },
-    { name: 'scikit-learn', icon: 'scikitlearn' },
+  skillGroups: [
+    {
+      title: 'Programming Languages',
+      items: [
+        { name: 'Python', icon: 'python' },
+        { name: 'C++', icon: 'cplusplus' },
+        { name: 'C', icon: 'c' },
+        { name: 'SQL', icon: 'sql' },
+      ],
+    },
+    {
+      title: 'Frameworks & Libraries',
+      items: [
+        { name: 'React.js', icon: 'react' },
+        { name: 'FastAPI', icon: 'fastapi' },
+        { name: 'Tailwind CSS', icon: 'tailwindcss' },
+        { name: 'TensorFlow', icon: 'tensorflow' },
+        { name: 'PyTorch', icon: 'pytorch' },
+        { name: 'NumPy', icon: 'numpy' },
+        { name: 'pandas', icon: 'pandas' },
+        { name: 'scikit-learn', icon: 'scikitlearn' },
+        { name: 'Matplotlib', icon: 'matplotlib' },
+      ],
+    },
+    {
+      title: 'Cloud & Databases',
+      items: [
+        { name: 'PostgreSQL', icon: 'postgresql' },
+        { name: 'Supabase', icon: 'supabase' },
+        { name: 'Neon DB', icon: 'neon' },
+        { name: 'Vercel', icon: 'vercel' },
+        { name: 'Render', icon: 'render' },
+        { name: 'AWS', icon: 'aws' },
+      ],
+    },
+    {
+      title: 'Developer Tools',
+      items: [
+        { name: 'Git', icon: 'git' },
+        { name: 'GitHub', icon: 'github' },
+        { name: 'VS Code', icon: 'vscode' },
+        { name: 'Postman', icon: 'postman' },
+        { name: 'Linux', icon: 'linux' },
+        { name: 'pytest', icon: 'pytest' },
+        { name: 'AutoCAD', icon: 'autocad' },
+      ],
+    },
+    {
+      title: 'Spoken Languages',
+      items: [
+        { name: 'English', icon: 'spoken' },
+        { name: 'Hindi', icon: 'spoken' },
+        { name: 'Gujarati', icon: 'spoken' },
+      ],
+    },
   ],
   experience: [
     {
@@ -127,13 +163,12 @@ export const portfolio: Portfolio = {
     role: 'BTECH UNDERGRAD',
     label: 'Student identification',
     field: 'Artificial intelligence / Machine learning',
-    code: 'AK · ML',
     variant: 'standard',
   },
   seo: {
-    title: 'Aryan Kanani | ICT Undergraduate and TinyML Research',
+    title: 'Aryan Kanani | ICT Undergraduate',
     description:
-      'Portfolio of Aryan Kanani, an ICT undergraduate at Dhirubhai Ambani University researching TinyML and Edge AI. Projects include image restoration and a PostgreSQL reservation system.',
+      'Portfolio of Aryan Kanani, an ICT undergraduate at Dhirubhai Ambani University. Projects include image restoration and a PostgreSQL reservation system.',
   },
 }
 export function assetUrl(path: string) {
