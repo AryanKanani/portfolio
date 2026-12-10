@@ -26,9 +26,8 @@ export type SkillIcon =
   | 'python' | 'cplusplus' | 'c' | 'sql'
   | 'react' | 'fastapi' | 'tailwindcss' | 'tensorflow' | 'pytorch'
   | 'numpy' | 'pandas' | 'scikitlearn' | 'matplotlib'
-  | 'postgresql' | 'supabase' | 'neon' | 'vercel' | 'render' | 'aws'
+  | 'postgresql' | 'supabase' | 'vercel'
   | 'git' | 'github' | 'vscode' | 'postman' | 'linux' | 'pytest' | 'autocad'
-  | 'spoken'
 export interface Portfolio {
   name: string
   initials: string
@@ -80,7 +79,7 @@ export const portfolio: Portfolio = {
   ],
   skillGroups: [
     {
-      title: 'Programming Languages',
+      title: 'Programming & Query Languages',
       items: [
         { name: 'Python', icon: 'python' },
         { name: 'C++', icon: 'cplusplus' },
@@ -107,10 +106,7 @@ export const portfolio: Portfolio = {
       items: [
         { name: 'PostgreSQL', icon: 'postgresql' },
         { name: 'Supabase', icon: 'supabase' },
-        { name: 'Neon DB', icon: 'neon' },
         { name: 'Vercel', icon: 'vercel' },
-        { name: 'Render', icon: 'render' },
-        { name: 'AWS', icon: 'aws' },
       ],
     },
     {
@@ -125,20 +121,12 @@ export const portfolio: Portfolio = {
         { name: 'AutoCAD', icon: 'autocad' },
       ],
     },
-    {
-      title: 'Spoken Languages',
-      items: [
-        { name: 'English', icon: 'spoken' },
-        { name: 'Hindi', icon: 'spoken' },
-        { name: 'Gujarati', icon: 'spoken' },
-      ],
-    },
   ],
   experience: [
     {
       title: 'Research Intern',
       organization: 'Dhirubhai Ambani University',
-      dates: 'June to December 2026',
+      dates: 'Jun to Dec 2026',
       description:
         'Research on offline keyword spotting, speech recognition, and intent classification for low-power microcontrollers. Work includes dataset preparation, feature extraction, and model evaluation.',
     },
@@ -147,14 +135,14 @@ export const portfolio: Portfolio = {
     {
       title: 'Volunteer',
       organization: 'Pratibha Foundation',
-      dates: 'December 2025 to January 2026',
+      dates: 'Dec 2025 to Jan 2026',
       description:
         'Helped organize community outreach and awareness programs, coordinated event logistics and participant registration, and supported distribution of educational materials.',
     },
     {
       title: 'Member',
       organization: 'Business Club, Dhirubhai Ambani University',
-      dates: 'July 2025 to January 2026',
+      dates: 'Jul 2025 to Jan 2026',
       description:
         'Helped organize an eChai entrepreneurship networking event for students, startup founders, and industry professionals.',
     },

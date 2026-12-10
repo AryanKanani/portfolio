@@ -23,6 +23,9 @@ test('prerendered document contains the complete portfolio without JavaScript', 
   expect(html).toContain('integrating AI/ML into practical applications')
   expect(html).not.toContain('id="education"')
   expect(html).toContain('Pratibha Foundation')
+  expect(html).toContain('Jun to Dec 2026')
+  expect(html).toContain('Dec 2025 to Jan 2026')
+  expect(html).toContain('Jul 2025 to Jan 2026')
   expect(html).not.toMatch(/AK · ML|TinyML|Edge AI/i)
   expect(html).not.toContain('Sample technologies')
   expect(html).not.toContain('<!--portfolio-->')
@@ -96,14 +99,14 @@ test('theme, keyboard, mobile navigation, skills and top link', async ({
   await expect(python.locator('svg')).toBeVisible()
   const skillGroups = page.locator('#skills')
   for (const [group, skills] of [
-    ['Programming Languages', ['Python', 'C++', 'C', 'SQL']],
+    ['Programming & Query Languages', ['Python', 'C++', 'C', 'SQL']],
     ['Frameworks & Libraries', ['React.js', 'FastAPI', 'Tailwind CSS', 'TensorFlow', 'PyTorch', 'NumPy', 'pandas', 'scikit-learn', 'Matplotlib']],
-    ['Cloud & Databases', ['PostgreSQL', 'Supabase', 'Neon DB', 'Vercel', 'Render', 'AWS']],
+    ['Cloud & Databases', ['PostgreSQL', 'Supabase', 'Vercel']],
     ['Developer Tools', ['Git', 'GitHub', 'VS Code', 'Postman', 'Linux', 'pytest', 'AutoCAD']],
-    ['Spoken Languages', ['English', 'Hindi', 'Gujarati']],
   ] as const) {
     await expect(skillGroups.getByRole('list', { name: group }).getByRole('listitem')).toHaveText([...skills])
   }
+  await expect(skillGroups.getByRole('list')).toHaveCount(4)
   await page.getByRole('link', { name: 'Back to top' }).click()
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
   await expect(page.getByRole('link', { name: /resume/i })).toHaveCount(0)
