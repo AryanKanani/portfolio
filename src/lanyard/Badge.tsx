@@ -7,8 +7,9 @@ import {
   useRef,
   useState,
 } from 'react'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { Face } from './Face'
+import { fallbackPlacement } from './layout'
 const Scene = lazy(() => import('./Scene'))
 class Boundary extends Component<
   { children: ReactNode; fallback: () => void },
@@ -32,6 +33,7 @@ export function Badge({ dark }: { dark: boolean }) {
   const [failed, setFailed] = useState(false)
   const [ready, setReady] = useState(false)
   const [manualStart, setManualStart] = useState(false)
+  const [started, setStarted] = useState(false)
   const showCard = useCallback(() => setReady(true), [])
   const showFallback = useCallback(() => setFailed(true), [])
   useEffect(() => {
@@ -39,10 +41,12 @@ export function Badge({ dark }: { dark: boolean }) {
     const compact = matchMedia('(pointer: coarse), (max-width: 630px)')
     let onScreen = false
     const refresh = () => {
+      const canSeeCard = onScreen && !document.hidden
       setEligible(!media.matches)
       setManualStart(compact.matches)
       if (media.matches) setReady(false)
-      setVisible(onScreen && !document.hidden)
+      setVisible(canSeeCard)
+      if (canSeeCard && !media.matches && !compact.matches) setStarted(true)
     }
     const observer = new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting
@@ -60,12 +64,6 @@ export function Badge({ dark }: { dark: boolean }) {
       document.removeEventListener('visibilitychange', refresh)
     }
   }, [])
-  const [started, setStarted] = useState(false)
-  useEffect(() => {
-    if (!visible || !eligible || manualStart) return
-    const timer = setTimeout(() => setStarted(true), 650)
-    return () => clearTimeout(timer)
-  }, [visible, eligible, manualStart])
   const live = eligible && started && !failed
   const active = live && ready
   return (
@@ -74,7 +72,7 @@ export function Badge({ dark }: { dark: boolean }) {
       ref={frame}
       aria-label="Suspended student identification card"
     >
-      <div className="badge-stage">
+      <div className="badge-stage" style={fallbackPlacement as CSSProperties}>
         <div
           aria-hidden="true"
           className={'still-badge' + (active ? ' concealed' : '')}

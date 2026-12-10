@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { CanvasTexture, SRGBColorSpace } from 'three'
-import { cardSize } from './Face'
+import { cardSize } from './layout'
+const textureScale = 4
 export function useCardTexture(
   canvas: HTMLCanvasElement,
   dark: boolean,
@@ -20,6 +21,12 @@ export function useCardTexture(
     const image = new Image()
     async function paint() {
       const svg = face!.cloneNode(true) as SVGSVGElement
+      // Decode the artwork at texture resolution so the browser rasterizes the
+      // lettering and thin lines at full detail before drawing to the canvas.
+      const width = cardSize.width * textureScale
+      const height = cardSize.height * textureScale
+      svg.setAttribute('width', String(width))
+      svg.setAttribute('height', String(height))
       const photo = svg.querySelector('image')
       if (photo) {
         const response = await fetch(photo.getAttribute('href')!)
@@ -41,8 +48,8 @@ export function useCardTexture(
       await image.decode()
       if (cancelled) return
       const surface = document.createElement('canvas')
-      surface.width = cardSize.width * 2
-      surface.height = cardSize.height * 2
+      surface.width = width
+      surface.height = height
       const context = surface.getContext('2d')
       if (!context) throw Error('Canvas unavailable')
       context.drawImage(image, 0, 0, surface.width, surface.height)

@@ -179,6 +179,7 @@ for (const [width, height, touch, colorScheme] of [
         viewport: { width, height },
         colorScheme,
         hasTouch: touch,
+        deviceScaleFactor: width === 390 ? 2 : 1,
       })
       const page = await context.newPage()
       const errors: string[] = []
@@ -190,6 +191,24 @@ for (const [width, height, touch, colorScheme] of [
       })
       await expect(page.locator('.still-badge svg text', { hasText: 'BTECH UNDERGRAD' })).toHaveCount(1)
       const card = page.locator('.drag-area')
+      const handoff = await card.evaluate((node) => {
+        const rest = node.closest('.badge-stage')!
+          .querySelector('.still-badge')!.getBoundingClientRect()
+        const live = node.getBoundingClientRect()
+        return Math.max(
+          Math.abs(live.x - rest.x),
+          Math.abs(live.y - rest.y),
+          Math.abs(live.width - rest.width),
+          Math.abs(live.height - rest.height),
+        )
+      })
+      expect(handoff).toBeLessThanOrEqual(3)
+      if (width === 390) {
+        expect(await page.locator('.live-scene canvas').evaluate((node) => {
+          const canvas = node as HTMLCanvasElement
+          return canvas.width / canvas.clientWidth
+        })).toBeCloseTo(2, 1)
+      }
       await card.scrollIntoViewIfNeeded()
       await expect(page.locator('.identity')).toHaveText('Aryan Kanani')
       expect(await page.title()).not.toContain('\u2014')

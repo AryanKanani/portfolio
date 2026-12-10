@@ -11,6 +11,18 @@ import {
 } from '@react-three/rapier'
 import * as THREE from 'three'
 import { useCardTexture } from './texture'
+import {
+  anchorHeight,
+  attach,
+  bottomPadding,
+  cardSize,
+  halfHeight,
+  halfWidth,
+  minimumFrameWidth,
+  segmentLength,
+  sidePadding,
+  suspension,
+} from './layout'
 type Body = RefObject<RapierRigidBody>
 type Props = {
   dark: boolean
@@ -18,12 +30,8 @@ type Props = {
   onReady: () => void
   onFailure: () => void
 }
-const length = 0.39
-const positions = [2.28, 1.89, 1.5, 1.11]
-const halfHeight = 1.54
-const halfWidth = (halfHeight * 320) / 416
-const attach = halfHeight + 0.16
-const artScale = 2 * halfHeight / 416
+const restY = suspension[3] - attach
+const artScale = (2 * halfHeight) / cardSize.height
 const slotY = halfHeight - 15.5 * artScale
 // Punch the opening in the backing at the same coordinates as the printed face.
 const backing = new THREE.Shape()
@@ -124,15 +132,15 @@ function Rig({
     b = useRef<RapierRigidBody>(null!),
     end = useRef<RapierRigidBody>(null!),
     card = useRef<RapierRigidBody>(null!)
-  useRopeJoint(anchor, a, [[0, 0, 0], [0, 0, 0], length])
-  useRopeJoint(a, b, [[0, 0, 0], [0, 0, 0], length])
-  useRopeJoint(b, end, [[0, 0, 0], [0, 0, 0], length])
+  useRopeJoint(anchor, a, [[0, 0, 0], [0, 0, 0], segmentLength])
+  useRopeJoint(a, b, [[0, 0, 0], [0, 0, 0], segmentLength])
+  useRopeJoint(b, end, [[0, 0, 0], [0, 0, 0], segmentLength])
   useSphericalJoint(end, card, [
     [0, 0, 0],
     [0, attach, 0],
   ])
   const [points] = useState(() =>
-    positions.map((y) => new THREE.Vector3(0, y, 0)),
+    suspension.map((y) => new THREE.Vector3(0, y, 0)),
   )
   const { camera, size, gl } = useThree()
   const texture = useCardTexture(gl.domElement, dark, onFailure)
@@ -174,8 +182,8 @@ function Rig({
       target.current.copy(world(e)).sub(offset)
       target.current.x = THREE.MathUtils.clamp(target.current.x, -1.12, 1.12)
       // Leave room above the grab target for a rotated corner and spring overshoot.
-      const maxLift = positions[0] - Math.hypot(halfHeight, halfWidth) - 0.6
-      target.current.y = THREE.MathUtils.clamp(target.current.y, positions[3] - attach - 0.2, maxLift)
+      const maxLift = anchorHeight - Math.hypot(halfHeight, halfWidth) - 0.6
+      target.current.y = THREE.MathUtils.clamp(target.current.y, restY - 0.2, maxLift)
       target.current.z = 0
     }
     function down(e: PointerEvent) {
@@ -230,11 +238,14 @@ function Rig({
     // and strap into the space reserved for them. Ease back to resting zoom.
     if (camera instanceof THREE.OrthographicCamera) {
       const sin = Math.abs(Math.sin(twist)), cos = Math.abs(Math.cos(twist))
-      const reachX = Math.max(Math.abs(pos.x) + halfWidth * cos + halfHeight * sin, 3 * length + 0.08)
-      const drop = positions[0] - pos.y + halfHeight * cos + halfWidth * sin
-      const fit = Math.min(size.width / Math.max(2.95, 2 * reachX + 0.3), size.height / Math.max(3.65, drop + 0.18))
+      const reachX = Math.max(Math.abs(pos.x) + halfWidth * cos + halfHeight * sin, 3 * segmentLength + 0.08)
+      const drop = anchorHeight - pos.y + halfHeight * cos + halfWidth * sin
+      const fit = Math.min(
+        size.width / Math.max(minimumFrameWidth, 2 * reachX + sidePadding),
+        size.height / Math.max(3.65, drop + bottomPadding),
+      )
       camera.zoom = ready.current ? Math.min(fit, THREE.MathUtils.damp(camera.zoom, fit, 4, dt)) : fit
-      camera.position.y = positions[0] - size.height / (2 * camera.zoom)
+      camera.position.y = anchorHeight - size.height / (2 * camera.zoom)
       camera.updateProjectionMatrix()
       camera.updateMatrixWorld()
     }
@@ -268,7 +279,7 @@ function Rig({
         ref={anchor}
         type="fixed"
         colliders={false}
-        position={[0, positions[0], 0]}
+        position={[0, anchorHeight, 0]}
       >
         <CuboidCollider args={[4, 0.1, 0.4]} position={[0, -0.12, 0]} />
       </RigidBody>
@@ -278,7 +289,7 @@ function Rig({
           key={i}
           {...material}
           enabledTranslations={[true, true, false]}
-          position={[0.04 * (i + 1), positions[i + 1], 0]}
+          position={[0, suspension[i + 1], 0]}
         >
           <BallCollider args={[0.045]} mass={0.055} sensor />
         </RigidBody>
@@ -288,8 +299,7 @@ function Rig({
         {...material}
         enabledTranslations={[true, true, false]}
         enabledRotations={[false, false, true]}
-        position={[0.24, positions[3] - attach, 0]}
-        rotation={[0, 0, 0.13]}
+        position={[0, restY, 0]}
       >
         <CuboidCollider args={[halfWidth, halfHeight, 0.027]} mass={0.8} />
         <mesh position={[0, 0, -0.024]}>
@@ -324,8 +334,14 @@ export default function Scene(props: Props) {
     <div className="live-scene" aria-hidden="true">
       <Canvas
         orthographic
-        camera={{ position: [0, 0.43, 7], zoom: 90, near: 0.1, far: 20 }}
-        dpr={[1, 1.5]}
+        camera={{
+          position: [0, 0, 7],
+          rotation: [0, 0, 0],
+          zoom: 90,
+          near: 0.1,
+          far: 20,
+        }}
+        dpr={[1, 2]}
         frameloop={props.visible ? 'always' : 'never'}
         gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
       >

@@ -282,20 +282,24 @@ h1 i {
   position: absolute;
   inset: 0;
   container-type: size;
-  --still-width: min(54cqh, 82cqw);
+  --scene-gutter: 4px;
 }
 .badge-stage:has(.still-badge:not(.concealed)) {
   overflow: clip;
 }
+.still-badge:not(.concealed) ~ .live-scene {
+  visibility: hidden;
+}
+.still-badge,
+.activate-card {
+  top: var(--still-top);
+  left: 50%;
+  width: var(--still-width);
+  aspect-ratio: 320 / 416;
+  transform: translateX(-50%);
+}
 .still-badge {
   position: absolute;
-  top: 21%;
-  width: var(--still-width);
-  aspect-ratio: 320/416;
-  left: 50%;
-  transform: translateX(-50%) rotate(8deg);
-  transform-origin: 50% 0;
-  filter: drop-shadow(5px 8px 4px #0003);
 }
 .still-badge > svg {
   display: block;
@@ -304,21 +308,23 @@ h1 i {
 }
 .still-strap {
   position: absolute;
-  bottom: 103%;
-  left: calc(50% - 9px);
+  bottom: 105%;
+  left: 50%;
   height: 80%;
-  width: 18px;
+  width: 6.6%;
+  transform: translateX(-50%);
   background: repeating-linear-gradient(45deg, #272824 0 2px, #44453f 2px 3px);
   border-inline: 2px solid #171814;
 }
 .still-clip {
   position: absolute;
   z-index: 1;
-  left: calc(50% - 7px);
-  top: -4.3%;
-  width: 14px;
-  height: 8.3%;
-  border: 3px solid #85857f;
+  left: 50%;
+  top: -5.2%;
+  width: 5.5%;
+  height: 8.9%;
+  transform: translateX(-50%);
+  border: clamp(1px, 0.5cqw, 3px) solid #85857f;
   border-radius: 6px;
   background: transparent;
   box-shadow: inset 1px 0 #dbdcd1, 1px 0 #52544c;
@@ -328,19 +334,13 @@ h1 i {
 }
 .activate-card {
   position: absolute;
-  top: 21%;
-  left: 50%;
-  width: var(--still-width);
-  aspect-ratio: 320 / 416;
-  transform: translateX(-50%) rotate(8deg);
-  transform-origin: top center;
   border: 0;
   background: transparent;
   cursor: grab;
 }
 .live-scene {
   position: absolute;
-  inset: 0 -4px;
+  inset: 0 calc(-1 * var(--scene-gutter));
   pointer-events: none;
 }
 .drag-area {
