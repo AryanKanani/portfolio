@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react'
 import {
   ArrowUpRight,
-  BookOpen,
   BriefcaseBusiness,
   Users,
   Database,
@@ -29,7 +28,6 @@ export const sections = [
   'Projects',
   'Skills',
   'Experience',
-  'Education',
   'Leadership & Activities',
   'Contact',
 ] as const
@@ -111,24 +109,12 @@ const icons = {
   tensorflow: siTensorflow,
 }
 export function Skills() {
-  const [selected, setSelected] = useState('')
   return (
     <>
       {p.sampleSkills && <p className="secondary">Sample technologies</p>}
-      <div className="skills">
+      <ul className="skills" role="list">
         {p.skills.map((s) => (
-          <button
-            type="button"
-            className="skill"
-            aria-label={s.name}
-            key={s.name}
-            aria-pressed={selected === s.name}
-            onBlur={() => setSelected('')}
-            onKeyDown={(e) => {
-              if (e.key === 'Escape') setSelected('')
-            }}
-            onClick={() => setSelected(selected === s.name ? '' : s.name)}
-          >
+          <li className="skill" key={s.name}>
             {s.icon === 'sql' ? (
               <Database aria-hidden="true" />
             ) : (
@@ -136,16 +122,15 @@ export function Skills() {
                 <path d={icons[s.icon].path} />
               </svg>
             )}
-            <span aria-hidden="true">{s.name}</span>
-          </button>
+            <span>{s.name}</span>
+          </li>
         ))}
-      </div>
+      </ul>
     </>
   )
 }
 const entryIcons = {
   Experience: BriefcaseBusiness,
-  Education: BookOpen,
   'Leadership & Activities': Users,
 }
 export function Entries({
@@ -179,11 +164,7 @@ export function Entries({
         <div className="entry empty">
           <Icon />
           <p>
-            {title === 'Education'
-              ? 'Education details'
-              : title === 'Experience'
-                ? 'Experience details'
-                : 'Leadership and activities'}{' '}
+            {title === 'Experience' ? 'Experience details' : 'Leadership and activities'}{' '}
             will appear here.
           </p>
         </div>

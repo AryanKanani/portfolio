@@ -178,8 +178,7 @@ footer,
   height: 18px;
   stroke-width: 1.8;
 }
-.nav-actions button:hover,
-.skill:hover {
+.nav-actions button:hover {
   background: var(--sub);
 }
 .nav-actions .menu-button,
@@ -226,13 +225,6 @@ h1 i {
 .position {
   font: 500 clamp(1.1rem, 1.65vw, 1.5rem)/1.45 var(--mono);
   letter-spacing: -0.06em;
-}
-.intro {
-  max-width: 37ch;
-  color: var(--muted);
-  margin-top: 12px;
-  font-size: 1.04rem;
-  line-height: 1.65;
 }
 .hero-actions {
   gap: 24px;
@@ -283,23 +275,23 @@ h1 i {
 .badge-frame {
   position: relative;
   align-self: start;
-  height: clamp(400px, 37vw, 530px);
+  height: clamp(420px, 39vw, 560px);
   margin: 0;
   isolation: isolate;
 }
 .badge-stage {
   position: absolute;
   inset: 0;
+  container-type: size;
+  --still-width: min(54cqh, 82cqw);
 }
 .badge-stage:has(.still-badge:not(.concealed)) {
   overflow: clip;
 }
 .still-badge {
   position: absolute;
-  top: 22%;
-  width: auto;
-  height: 68%;
-  max-width: 83%;
+  top: 21%;
+  width: var(--still-width);
   aspect-ratio: 320/416;
   left: 50%;
   transform: translateX(-50%) rotate(8deg);
@@ -307,6 +299,7 @@ h1 i {
   filter: drop-shadow(5px 8px 4px #0003);
 }
 .still-badge > svg {
+  display: block;
   width: 100%;
   height: 100%;
 }
@@ -336,10 +329,9 @@ h1 i {
 }
 .activate-card {
   position: absolute;
-  top: 22%;
+  top: 21%;
   left: 50%;
-  height: 68%;
-  max-width: 83%;
+  width: var(--still-width);
   aspect-ratio: 320 / 416;
   transform: translateX(-50%) rotate(8deg);
   transform-origin: top center;
@@ -365,16 +357,12 @@ h1 i {
   border-block: var(--line);
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 8px;
   color: var(--muted);
   min-height: 45px;
   font-size: 0.72rem;
   letter-spacing: 0.06em;
-}
-.cross {
-  font-size: 1rem;
-  margin-inline: 6px 12px;
 }
 .hero-foot a {
   gap: 8px;
@@ -480,38 +468,27 @@ h3 {
   display: flex;
   flex-wrap: wrap;
   margin: 15px 0 12px;
-  gap: 8px;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
 }
 .skill {
-  position: relative;
-  width: clamp(62px, 9vw, 108px);
-  height: 68px;
-  border: 0;
-  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  border: 1px solid var(--frame);
+  background: var(--paper);
   color: var(--ink);
 }
 .skill svg {
-  width: 32px;
-  height: 32px;
+  width: 20px;
+  height: 20px;
+  flex: none;
 }
 .skill span {
-  position: absolute;
-  top: 92%;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--ink);
-  color: var(--bg);
   font-size: 0.76rem;
   white-space: nowrap;
-  padding: 1px 7px;
-  opacity: 0;
-  pointer-events: none;
-  z-index: 1;
-}
-.skill:hover span,
-.skill:focus-visible span,
-.skill[aria-pressed='true'] span {
-  opacity: 1;
 }
 .entry {
   display: flex;
@@ -606,7 +583,7 @@ footer > a {
     gap: 16px;
   }
   .badge-frame {
-    height: 355px;
+    height: 375px;
   }
 }
 @media (max-width: 630px) {
@@ -654,16 +631,11 @@ footer > a {
   .hero .kicker, .hero h1, .hero .position { grid-column: 1; }
   .hero .kicker { margin-top: 26px; font-size: .7rem; letter-spacing: .04em; }
   .hero h1 { font-size: clamp(2.9rem, 10.8vw, 4.5rem); margin: 14px 0; }
-  .badge-frame { grid-column: 2; grid-row: 1 / 4; height: clamp(185px, 49vw, 260px); }
-  .intro, .hero-actions { grid-column: 1 / -1; }
-  .intro { max-width: 45ch; margin-top: 20px; }
-  .hero-actions { margin-top: 21px; }
+  .badge-frame { grid-column: 2; grid-row: 1 / 4; height: clamp(205px, 53vw, 280px); }
+  .hero-actions { grid-column: 1 / -1; margin-top: 21px; }
   .hero-foot {
     font-size: 0.66rem;
     letter-spacing: 0;
-  }
-  .cross {
-    margin: 0 4px;
   }
   .section-heading {
     gap: 11px;

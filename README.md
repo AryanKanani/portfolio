@@ -30,12 +30,12 @@ All personal content lives in [portfolio.ts](src/config/portfolio.ts).
 
 | Content | How to update it |
 | --- | --- |
-| Introduction and About | Edit `name`, `initials`, `title`, `intro` and `about`. The supplied copy is editable starter text. |
+| Hero and About | Edit `name`, `initials`, `title` and `about`. |
 | Professional links | Set `github`, optional `linkedin`, and the public contact `email`. Adding an email enables the mail link and copy button. The website uses a dedicated contact field independent of Git settings. |
-| Résumé | Replace the interim PDF at `public/resume/Aryan_Kanani_CV.pdf` to update the navbar download. To use another filename, set `resume: 'resume/your-file.pdf'`. Setting this field also enables the hero résumé link. |
+| Résumé | Replace the PDF at `public/resume/Aryan_Kanani_CV.pdf` to update the navbar CV link. To use another filename, set `resume: 'resume/your-file.pdf'`. Setting this field also enables the hero résumé link. Both CV links open in a new tab. |
 | Projects | Replace or remove the sample records. Supply a name, summary, tags and any real source or demo URLs. Omit `sample` on real entries. Optional `image` takes a local public asset path or a URL. |
 | Skills | Edit the list and set `sampleSkills: false` when the list represents your skills. Add new SVG logos to the typed icon mapping in `src/components/Content.tsx` and extend the icon type. |
-| Experience, education, certifications | Add entries to the relevant array. Use `title` for a role, degree or credential, `organization` for the employer, school or issuer, and `dates` for the period. Description, logo and verification URL are optional. Empty lists render a short placeholder. |
+| Experience and activities | Add entries to the relevant array. Use `title` for a role, `organization` for the group, and `dates` for the period. Description, logo and verification URL are optional. Empty lists render a short placeholder. |
 | Search and sharing | Edit `seo`. Set an absolute HTTPS `canonical` to the final page URL, including its deployment subdirectory and trailing slash, to generate the canonical link and sitemap. Set `socialImage` to a real sharing image. |
 
 Use project-relative paths for files under `public/`. For example, `public/images/lab.webp` becomes `images/lab.webp` in the configuration. Rebuild after content changes.

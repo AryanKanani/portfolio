@@ -27,7 +27,6 @@ export interface Portfolio {
   name: string
   initials: string
   title: string
-  intro: string
   about: string
   github: string
   linkedin?: string
@@ -51,7 +50,6 @@ export interface Portfolio {
   }[]
   sampleSkills: boolean
   experience: Entry[]
-  education: Entry[]
   activities: Entry[]
   card: CardDesign
   seo: {
@@ -65,10 +63,8 @@ export const portfolio: Portfolio = {
   name: 'Aryan Kanani',
   initials: 'AK',
   title: 'ICT Undergraduate | TinyML & Edge AI',
-  intro:
-    'I study Information and Communication Technology at Dhirubhai Ambani University. My research explores how small devices can recognize speech and intent while running offline.',
   about:
-    'I’m interested in how model size and power constraints shape the way we build machine learning systems. My work spans compact models for microcontrollers and convolutional networks that recover detail in degraded images.',
+    "I'm an ICT undergrad passionate about building reliable software and integrating AI/ML into practical applications. I love working on side projects and tinkering with new technologies.",
   github: 'https://github.com/AryanKanani',
   linkedin: 'https://in.linkedin.com/in/aryan-kanani-96108a31b',
   email: 'aryankanani.1828@gmail.com',
@@ -109,20 +105,6 @@ export const portfolio: Portfolio = {
       dates: 'June to December 2026',
       description:
         'Research on offline keyword spotting, speech recognition, and intent classification for low-power microcontrollers. Work includes dataset preparation, feature extraction, and model evaluation.',
-    },
-  ],
-  education: [
-    {
-      title: 'B.Tech in Information and Communication Technology',
-      organization: 'Dhirubhai Ambani University',
-      dates: 'Expected July 2028',
-      description: 'Gandhinagar, Gujarat',
-    },
-    {
-      title: 'Higher Secondary Education (Class XII)',
-      organization: 'P.V. Modi High School',
-      dates: 'May 2024',
-      description: 'Jamnagar, Gujarat',
     },
   ],
   activities: [

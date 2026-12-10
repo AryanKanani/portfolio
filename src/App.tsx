@@ -60,11 +60,12 @@ export function App() {
               ))}
             </h1>
             <p className="position">{p.title}</p>
-            <p className="intro">{p.intro}</p>
             <div className="hero-actions">
               <a
                 className="button primary"
                 href={p.resume ? assetUrl(p.resume) : '#projects'}
+                target={p.resume ? '_blank' : undefined}
+                rel={p.resume ? 'noopener noreferrer' : undefined}
               >
                 {p.resume ? <FileText /> : <FolderOpen />}
                 {p.resume ? 'View resume' : 'View projects'}
@@ -82,12 +83,6 @@ export function App() {
           <Badge dark={dark} />
         </section>
         <div className="hero-foot">
-          <span>
-            <span className="cross" aria-hidden="true">
-              +
-            </span>{' '}
-            AI &amp; MACHINE LEARNING
-          </span>
           <a href="#about">
             Explore portfolio <ArrowDown size={14} />
           </a>
@@ -110,7 +105,6 @@ export function App() {
           <Skills />
         </Section>
         <Entries title="Experience" items={p.experience} />
-        <Entries title="Education" items={p.education} />
         <Entries title="Leadership & Activities" items={p.activities} />
         <Contact />
       </main>

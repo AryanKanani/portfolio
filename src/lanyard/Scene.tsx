@@ -20,7 +20,7 @@ type Props = {
 }
 const length = 0.39
 const positions = [2.28, 1.89, 1.5, 1.11]
-const halfHeight = 1.23
+const halfHeight = 1.54
 const halfWidth = (halfHeight * 320) / 416
 const attach = halfHeight + 0.16
 const artScale = 2 * halfHeight / 416
@@ -175,7 +175,7 @@ function Rig({
       target.current.x = THREE.MathUtils.clamp(target.current.x, -1.12, 1.12)
       // Leave room above the grab target for a rotated corner and spring overshoot.
       const maxLift = positions[0] - Math.hypot(halfHeight, halfWidth) - 0.6
-      target.current.y = THREE.MathUtils.clamp(target.current.y, -0.19, maxLift)
+      target.current.y = THREE.MathUtils.clamp(target.current.y, positions[3] - attach - 0.2, maxLift)
       target.current.z = 0
     }
     function down(e: PointerEvent) {

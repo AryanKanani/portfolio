@@ -1,11 +1,10 @@
-import { test, expect, type Page } from '@playwright/test'
+import { test, expect, chromium, type Page } from '@playwright/test'
 import { mkdir } from 'node:fs/promises'
 const titles = [
   'About',
   'Projects',
   'Skills',
   'Experience',
-  'Education',
   'Activities',
   'Contact',
 ]
@@ -21,7 +20,8 @@ test('prerendered document contains the complete portfolio without JavaScript', 
     expect(html).toContain('id="' + title.toLowerCase() + '"')
   expect(html).toContain('property="og:title"')
   expect(html).toContain('28.57 dB PSNR and 0.787 SSIM')
-  expect(html).toContain('Expected July 2028')
+  expect(html).toContain('integrating AI/ML into practical applications')
+  expect(html).not.toContain('id="education"')
   expect(html).toContain('Pratibha Foundation')
   expect(html).not.toContain('Sample technologies')
   expect(html).not.toContain('<!--portfolio-->')
@@ -83,9 +83,9 @@ test('theme, keyboard, mobile navigation, skills and top link', async ({
     .getByText('Leadership & Activities')
     .click()
   await expect(page).toHaveURL(/#activities$/)
-  const python = page.getByRole('button', { name: 'Python', exact: true })
-  await python.click()
-  await expect(python).toHaveAttribute('aria-pressed', 'true')
+  const python = page.locator('#skills').getByRole('listitem').filter({ hasText: /^Python$/ })
+  await expect(python.getByText('Python', { exact: true })).toBeVisible()
+  await expect(python.locator('svg')).toBeVisible()
   await page.getByRole('link', { name: 'Back to top' }).click()
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
   await expect(page.getByRole('link', { name: /resume/i })).toHaveCount(0)
@@ -106,6 +106,28 @@ test('theme, keyboard, mobile navigation, skills and top link', async ({
   const projects = page.locator('#projects').getByRole('link', { name: 'Source code' })
   await expect(projects.nth(0)).toHaveAttribute('href', 'https://github.com/DHR2206/Pixel_Alchemists_PS01')
   await expect(projects.nth(1)).toHaveAttribute('href', 'https://github.com/AryanKanani/FlightBase')
+})
+test('opens the real PDF in a separate tab', async ({ baseURL }) => {
+  // Use Chromium's full browser so the built-in PDF viewer is available.
+  const browser = await chromium.launch({ channel: 'chromium' })
+  try {
+    const page = await browser.newPage({
+      baseURL,
+      viewport: { width: 390, height: 844 },
+      reducedMotion: 'reduce',
+    })
+    await open(page)
+    const cv = page.getByRole('link', { name: 'View CV' })
+    const cvUrl = new URL((await cv.getAttribute('href'))!, page.url()).href
+    const response = await page.request.get(cvUrl)
+    expect(response.headers()['content-type']).toContain('application/pdf')
+    expect(response.headers()['content-disposition'] ?? '').not.toContain('attachment')
+    expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-')
+    const [popup] = await Promise.all([page.waitForEvent('popup'), cv.click()])
+    await expect(popup).toHaveURL(cvUrl)
+  } finally {
+    await browser.close()
+  }
 })
 test('WebGL initialization failure keeps the illustrated static card and professional links', async ({
   page,
@@ -146,12 +168,6 @@ for (const [width, height, touch, colorScheme] of [
         timeout: 30000,
       })
       await expect(page.locator('.still-badge svg text', { hasText: 'BTECH UNDERGRAD' })).toHaveCount(1)
-      const cv = page.getByRole('link', { name: 'Download CV' })
-      const [download] = await Promise.all([page.waitForEvent('download'), cv.click()])
-      expect(download.suggestedFilename()).toBe('Aryan_Kanani_CV.pdf')
-      expect(await download.failure()).toBeNull()
-      const response = await page.request.get(new URL((await cv.getAttribute('href'))!, page.url()).href)
-      expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-')
       const card = page.locator('.drag-area')
       await card.scrollIntoViewIfNeeded()
       await expect(page.locator('.identity')).toHaveText('Aryan Kanani')
