@@ -48,9 +48,7 @@ export function App() {
       <main id="main" tabIndex={-1}>
         <section className="hero" aria-labelledby="hero-name" id="hero">
           <div className="hero-copy">
-            <p className="kicker">
-              <span aria-hidden="true" /> Personal portfolio
-            </p>
+            <p className="kicker">Personal portfolio</p>
             <h1 id="hero-name">
               {p.name.split(' ').map((part, i) => (
                 <span key={i}>

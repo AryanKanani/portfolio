@@ -70,6 +70,7 @@ export const portfolio: Portfolio = {
   about:
     'I’m interested in how model size and power constraints shape the way we build machine learning systems. My work spans compact models for microcontrollers and convolutional networks that recover detail in degraded images.',
   github: 'https://github.com/AryanKanani',
+  linkedin: 'https://in.linkedin.com/in/aryan-kanani-96108a31b',
   email: 'aryankanani.1828@gmail.com',
   projects: [
     {
@@ -77,12 +78,14 @@ export const portfolio: Portfolio = {
       summary:
         'Built a 3.74M-parameter convolutional neural network to restore noisy, downsampled images. It achieved 28.57 dB PSNR and 0.787 SSIM on held-out validation images.',
       tags: ['Python', 'NumPy', 'PyTorch', 'LPIPS'],
+      source: 'https://github.com/DHR2206/Pixel_Alchemists_PS01',
     },
     {
       name: 'Airline Reservation System',
       summary:
         'Designed a normalized PostgreSQL database with SQL views and stored procedures for flight search, passenger booking, ticket management, and reporting.',
       tags: ['PostgreSQL', 'SQL', 'Python', 'FastAPI'],
+      source: 'https://github.com/AryanKanani/FlightBase',
     },
   ],
   sampleSkills: false,

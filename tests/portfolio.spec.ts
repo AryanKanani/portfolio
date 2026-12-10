@@ -101,6 +101,11 @@ test('theme, keyboard, mobile navigation, skills and top link', async ({
     'href',
     'https://github.com/AryanKanani',
   )
+  await expect(page.locator('#contact').getByRole('link', { name: 'LinkedIn' }))
+    .toHaveAttribute('href', 'https://in.linkedin.com/in/aryan-kanani-96108a31b')
+  const projects = page.locator('#projects').getByRole('link', { name: 'Source code' })
+  await expect(projects.nth(0)).toHaveAttribute('href', 'https://github.com/DHR2206/Pixel_Alchemists_PS01')
+  await expect(projects.nth(1)).toHaveAttribute('href', 'https://github.com/AryanKanani/FlightBase')
 })
 test('WebGL initialization failure keeps the illustrated static card and professional links', async ({
   page,
