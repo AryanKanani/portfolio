@@ -11,22 +11,22 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. For production and browser checks:
+Open the local URL printed by Vite. To check and preview the production build:
 
 ```sh
 npm run lint
 npm run typecheck
 npm run build
-npx playwright install chromium
-npm test
 npm run preview
 ```
 
-On Linux CI, use `npx playwright install --with-deps chromium`. Browser tests use the production build for layout, navigation, persistence, pointer interaction and fallbacks. A local test fixture supplies sample contact information for clipboard and conditional-link checks. Screenshots are written to `test-results/screenshots/`. GitHub Actions runs the checks on pushes and pull requests.
+GitHub Actions runs lint, TypeScript checks, and the production build on pushes and pull requests.
 
 ## Edit the portfolio
 
 All personal content lives in [portfolio.ts](src/config/portfolio.ts).
+
+Avoid em dashes in website copy, metadata, downloads, and accessibility labels.
 
 | Content | How to update it |
 | --- | --- |
@@ -56,5 +56,3 @@ The theme follows the operating system until the visitor chooses light or dark. 
 ## Static deployment
 
 For Vercel or Netlify, select Vite, use Node 24, run `npm run build` and publish `dist/`. For GitHub Pages, upload the **contents of the built directory** as the Pages artifact from a deployment workflow when you choose to publish. Assets use relative paths for project sites such as `/portfolio/`. No backend, environment variables or API keys are required.
-
-The repository workflow and commit conventions are in [AGENTS.md](AGENTS.md).

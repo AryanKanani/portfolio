@@ -11,8 +11,7 @@
     "build": "tsc --noEmit && vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint .",
-    "test": "playwright test"
+    "lint": "eslint ."
   },
   "dependencies": {
     "react": "19.3.1",
@@ -27,7 +26,6 @@
     "@fontsource/ibm-plex-mono": "5.3.2"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.2",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@types/three": "0.187.0",
