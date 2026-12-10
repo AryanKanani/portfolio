@@ -154,7 +154,7 @@ export const portfolio: Portfolio = {
     variant: 'standard',
   },
   seo: {
-    title: 'Aryan Kanani | ICT Undergraduate',
+    title: 'aryan',
     description:
       'Portfolio of Aryan Kanani, an ICT undergraduate at Dhirubhai Ambani University. Projects include image restoration and a PostgreSQL reservation system.',
   },
