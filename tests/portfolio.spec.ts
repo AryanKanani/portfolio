@@ -63,6 +63,15 @@ for (const [width, height] of [
         }),
       )
       expect(activityIcons).toEqual([[24, 24], [24, 24]])
+      const dates = await page.locator('#activities .entry > span').evaluateAll(
+        (nodes) => nodes.map((node) => {
+          const range = document.createRange()
+          range.selectNodeContents(node)
+          return { lines: range.getClientRects().length, left: node.getBoundingClientRect().left }
+        }),
+      )
+      expect(dates.map((date) => date.lines)).toEqual([1, 1])
+      expect(dates[0].left).toBeCloseTo(dates[1].left, 0)
       if (width === 1440 || width === 390) {
         await mkdir('test-results/screenshots', { recursive: true })
         await page.screenshot({

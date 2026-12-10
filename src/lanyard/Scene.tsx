@@ -35,10 +35,13 @@ const artScale = (2 * halfHeight) / cardSize.height
 const slotY = halfHeight - 15.5 * artScale
 // Punch the opening in the backing at the same coordinates as the printed face.
 const backing = new THREE.Shape()
-backing.moveTo(-halfWidth, -halfHeight)
-backing.lineTo(halfWidth, -halfHeight)
-backing.lineTo(halfWidth, halfHeight)
-backing.lineTo(-halfWidth, halfHeight)
+const radius = cardSize.radius * artScale
+const cx = halfWidth - radius
+const cy = halfHeight - radius
+backing.absarc(cx, -cy, radius, -Math.PI / 2, 0, false)
+backing.absarc(cx, cy, radius, 0, Math.PI / 2, false)
+backing.absarc(-cx, cy, radius, Math.PI / 2, Math.PI, false)
+backing.absarc(-cx, -cy, radius, Math.PI, 1.5 * Math.PI, false)
 backing.closePath()
 const slot = new THREE.Path()
 const slotRadius = 3.5 * artScale

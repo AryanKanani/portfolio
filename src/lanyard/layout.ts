@@ -1,4 +1,4 @@
-export const cardSize = { width: 320, height: 416 }
+export const cardSize = { width: 320, height: 416, radius: 10 }
 export const halfHeight = 1.54
 export const halfWidth = (halfHeight * cardSize.width) / cardSize.height
 export const attachmentOffset = 0.16

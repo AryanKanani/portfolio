@@ -495,7 +495,8 @@ h3 {
   white-space: nowrap;
 }
 .entry {
-  display: flex;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) max-content;
   gap: 20px;
   align-items: baseline;
   padding: 14px 0 20px;
@@ -509,7 +510,7 @@ h3 {
   align-self: flex-start;
 }
 .entry > span {
-  margin-left: auto;
+  white-space: nowrap;
   font-size: 0.86rem;
 }
 .entry p {
@@ -646,7 +647,11 @@ footer > a {
     gap: 11px;
   }
   .entry {
-    flex-wrap: wrap;
+    grid-template-columns: 24px minmax(0, 1fr);
+    row-gap: 4px;
+  }
+  .entry > span {
+    grid-column: 2;
   }
   .contact-row {
     align-items: flex-start;

@@ -1,5 +1,6 @@
 import { portfolio as p, assetUrl } from '../config/portfolio'
 import { Ridge } from '../components/Mark'
+import { cardSize } from './layout'
 export function Face({ dark = false }: { dark?: boolean }) {
   const ink = dark ? '#121310' : '#242520'
   const paper = dark ? '#d4d5c9' : '#f7f6ef'
@@ -17,7 +18,8 @@ export function Face({ dark = false }: { dark?: boolean }) {
           <rect x="136" y="12" width="48" height="7" rx="3.5" fill="black" />
         </mask>
       </defs>
-      <rect mask="url(#id-slot)" width="320" height="416" fill={paper} />
+      <rect mask="url(#id-slot)" x="1" y="1" width="318" height="414"
+        rx={cardSize.radius - 1} fill={paper} stroke={dark ? '#686b61' : '#77796e'} strokeWidth="2" />
       <rect x="136" y="12" width="48" height="7" rx="3.5" fill="none" stroke="#84857c" strokeWidth="1.5" />
       <g fill={ink} fontFamily="monospace" fontSize="11" letterSpacing="1">
         <text x="20" y="48">
