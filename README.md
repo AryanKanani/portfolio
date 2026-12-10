@@ -32,7 +32,7 @@ All personal content lives in [portfolio.ts](src/config/portfolio.ts).
 | --- | --- |
 | Hero and About | Edit `name`, `initials`, `title` and `about`. |
 | Professional links | Set `github`, optional `linkedin`, and the public contact `email`. Adding an email enables the mail link and copy button. The website uses a dedicated contact field independent of Git settings. |
-| Résumé | Replace the PDF at `public/resume/Aryan_Kanani_CV.pdf` to update the navbar CV link. To use another filename, set `resume: 'resume/your-file.pdf'`. Setting this field also enables the hero résumé link. Both CV links open in a new tab. |
+| Résumé | The navbar opens `public/resume/Aryan_Kanani_Resume.pdf` by default. When changing the PDF filename to bypass cached copies, update the navbar fallback and the redirect in `vercel.json`. Set `resume: 'resume/your-file.pdf'` to use a custom file in both the navbar and the hero. |
 | Projects | Replace or remove the sample records. Supply a name, summary, tags and any real source or demo URLs. Omit `sample` on real entries. Optional `image` takes a local public asset path or a URL. |
 | Skills | Edit `skillGroups` to add or reorder categories and their skills. Extend `SkillIcon` and the icon mapping in `src/components/Content.tsx` to add a logo or symbol. |
 | Experience and activities | Add entries to the relevant array. Use `title` for a role, `organization` for the group, and `dates` for the period. Description, logo and verification URL are optional. Empty lists render a short placeholder. |

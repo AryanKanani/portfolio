@@ -96,7 +96,7 @@ export function Navigation({
       <div className="nav-actions">
         <a
           className="nav-resume"
-          href={assetUrl(p.resume ?? 'resume/Aryan_Kanani_CV.pdf')}
+          href={assetUrl(p.resume ?? 'resume/Aryan_Kanani_Resume.pdf')}
           target="_blank"
           rel="noopener noreferrer"
         >

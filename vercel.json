@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/resume/Aryan_Kanani_CV.pdf",
+      "destination": "/resume/Aryan_Kanani_Resume.pdf",
+      "permanent": false
+    }
+  ]
+}
